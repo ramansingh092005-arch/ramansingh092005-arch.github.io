@@ -5,7 +5,6 @@ import { SmoothScroll } from '@/components/providers/SmoothScroll';
 import { PageTransition } from '@/components/providers/PageTransition';
 import { Cursor } from '@/components/providers/Cursor';
 import { Nav } from '@/components/site/Nav';
-import { CommandPalette } from '@/components/site/CommandPalette';
 import './globals.css';
 
 const sans = Instrument_Sans({ subsets: ['latin'], variable: '--font-instrument-sans', axes: ['wdth'], display: 'swap' });
@@ -60,7 +59,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Cursor />
           </PageTransition>
         </SmoothScroll>
-        <CommandPalette />
       </body>
     </html>
   );
