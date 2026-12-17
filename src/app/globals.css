@@ -1,0 +1,262 @@
+@import 'tailwindcss';
+
+/* ─────────────────────────────────────────────────────────────
+   Design tokens
+   Ink and paper; one violet accent. Each case study re-skins the
+   page through the --page-* variables (see [data-theme]).
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --color-ink: #0a0a0b;
+  --color-ink-2: #121214;
+  --color-ink-3: #1a1a1d;
+  --color-paper: #ece8e0;
+  --color-paper-2: #d9d4ca;
+  --color-mute: #8d8a84;
+  --color-dim: #5b5954;
+  --color-accent: #7c6cff;
+  --color-accent-2: #a99fff;
+
+  /* Nyayika: ivory, chancery navy, brass */
+  --color-ny-bg: #f3efe6;
+  --color-ny-ink: #1d1a4b;
+  --color-ny-gold: #b48a3c;
+  --color-ny-rule: #d9d1bf;
+
+  /* AasPaas: kirana green, marigold, kraft */
+  --color-aa-bg: #0e3a23;
+  --color-aa-green: #16a34a;
+  --color-aa-leaf: #b6e3a8;
+  --color-aa-marigold: #f4a53c;
+  --color-aa-kraft: #efe6d2;
+
+  /* NagarVaani: cartographic slate, signal orange */
+  --color-nv-bg: #0c141d;
+  --color-nv-panel: #111d29;
+  --color-nv-line: #22384b;
+  --color-nv-signal: #ff7a45;
+  --color-nv-cyan: #7fd4e6;
+
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, 'SFMono-Regular', monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+:root {
+  --page-bg: var(--color-ink);
+  --page-fg: var(--color-paper);
+  --page-mute: var(--color-mute);
+  --page-line: rgb(236 232 224 / 0.12);
+  --page-accent: var(--color-accent);
+  --gutter: clamp(1.25rem, 3.2vw, 3rem);
+  --nav-h: 4.5rem;
+  color-scheme: dark;
+}
+
+[data-theme='nyayika'] {
+  --page-bg: var(--color-ny-bg);
+  --page-fg: var(--color-ny-ink);
+  --page-mute: #6d6886;
+  --page-line: rgb(29 26 75 / 0.14);
+  --page-accent: var(--color-ny-gold);
+  color-scheme: light;
+}
+[data-theme='aaspaas'] {
+  --page-bg: var(--color-aa-bg);
+  --page-fg: #f3efe2;
+  --page-mute: #a9c2ae;
+  --page-line: rgb(243 239 226 / 0.14);
+  --page-accent: var(--color-aa-marigold);
+}
+[data-theme='nagarvaani'] {
+  --page-bg: var(--color-nv-bg);
+  --page-fg: #e6edf2;
+  --page-mute: #8199ab;
+  --page-line: rgb(127 212 230 / 0.14);
+  --page-accent: var(--color-nv-signal);
+}
+
+html {
+  background: var(--page-bg);
+  color: var(--page-fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--page-bg);
+  color: var(--page-fg);
+  transition:
+    background-color 0.9s var(--ease-out-expo),
+    color 0.9s var(--ease-out-expo);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--page-accent);
+  color: var(--page-bg);
+}
+
+/* Fine grain over everything: gives flat colour some paper. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ─── Type scale ───────────────────────────────────────────── */
+@utility t-display {
+  font-size: clamp(3.4rem, min(10.4vw, 15vh), 12.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.052em;
+  font-weight: 500;
+  font-stretch: 92%;
+}
+@utility t-h1 {
+  font-size: clamp(2.6rem, 6.6vw, 7.25rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+}
+@utility t-h2 {
+  font-size: clamp(2rem, 4.2vw, 4.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+@utility t-h3 {
+  font-size: clamp(1.35rem, 2vw, 2rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+@utility t-lede {
+  font-size: clamp(1.15rem, 1.55vw, 1.6rem);
+  line-height: 1.38;
+  letter-spacing: -0.012em;
+}
+@utility t-body {
+  font-size: clamp(1rem, 1.05vw, 1.0625rem);
+  line-height: 1.6;
+}
+@utility t-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+@utility t-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+@utility px-gutter {
+  padding-inline: var(--gutter);
+}
+@utility hairline {
+  border-color: var(--page-line);
+}
+
+/* Bracketed technical label, e.g. [ 01 ] */
+.bracket::before {
+  content: '[ ';
+  opacity: 0.45;
+}
+.bracket::after {
+  content: ' ]';
+  opacity: 0.45;
+}
+
+/* Underline that draws in from the left on hover/focus */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.5s var(--ease-out-expo);
+}
+.link-draw:hover,
+.link-draw:focus-visible {
+  background-size: 100% 1px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--page-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Custom cursor: hide the native one only when ours is active (fine pointer, motion allowed). */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: text !important;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  background: var(--page-fg);
+  color: var(--page-bg);
+  padding: 0.6rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.skip-link:focus {
+  transform: none;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

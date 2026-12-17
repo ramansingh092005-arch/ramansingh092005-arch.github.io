@@ -1,0 +1,229 @@
+{
+  "aaspaas/07-nearby-kiranas-explore": {
+    "widths": [
+      420,
+      840
+    ],
+    "ratio": 0.4455
+  },
+  "aaspaas/barcode-scanner": {
+    "widths": [
+      420,
+      840
+    ],
+    "ratio": 0.4455
+  },
+  "aaspaas/dashboard-overview": {
+    "widths": [
+      420,
+      840
+    ],
+    "ratio": 0.4455
+  },
+  "aaspaas/digital-khata-ledger": {
+    "widths": [
+      420,
+      840
+    ],
+    "ratio": 0.4455
+  },
+  "aaspaas/download-page": {
+    "widths": [
+      960
+    ],
+    "ratio": 1.6
+  },
+  "aaspaas/dukaan-live-orders": {
+    "widths": [
+      420,
+      840
+    ],
+    "ratio": 0.4455
+  },
+  "aaspaas/inventory-catalog": {
+    "widths": [
+      420,
+      840
+    ],
+    "ratio": 0.4455
+  },
+  "aaspaas/login-auth": {
+    "widths": [
+      420,
+      840
+    ],
+    "ratio": 0.4455
+  },
+  "aaspaas/qr-payments-soundbox": {
+    "widths": [
+      420,
+      840
+    ],
+    "ratio": 0.4455
+  },
+  "nagarvaani/nv-analytics": {
+    "widths": [
+      960,
+      1920
+    ],
+    "ratio": 1.6
+  },
+  "nagarvaani/nv-complaints": {
+    "widths": [
+      960,
+      1920
+    ],
+    "ratio": 1.6
+  },
+  "nagarvaani/nv-dept": {
+    "widths": [
+      960,
+      1920
+    ],
+    "ratio": 1.6
+  },
+  "nagarvaani/nv-dm": {
+    "widths": [
+      960,
+      1920
+    ],
+    "ratio": 1.6
+  },
+  "nagarvaani/nv-graph": {
+    "widths": [
+      960,
+      1920
+    ],
+    "ratio": 1.6
+  },
+  "nagarvaani/nv-overview": {
+    "widths": [
+      960,
+      1920
+    ],
+    "ratio": 1.6
+  },
+  "nagarvaani/nv-rankings": {
+    "widths": [
+      960,
+      1920
+    ],
+    "ratio": 1.6
+  },
+  "nagarvaani/nv-suggestions": {
+    "widths": [
+      960,
+      1920
+    ],
+    "ratio": 1.6
+  },
+  "nyayika/ny-calendar": {
+    "widths": [
+      960,
+      1920
+    ],
+    "ratio": 1.6
+  },
+  "nyayika/ny-case": {
+    "widths": [
+      960,
+      1920
+    ],
+    "ratio": 1.6
+  },
+  "nyayika/ny-cases": {
+    "widths": [
+      960,
+      1920
+    ],
+    "ratio": 1.6
+  },
+  "nyayika/ny-clients": {
+    "widths": [
+      960,
+      1920
+    ],
+    "ratio": 1.6
+  },
+  "nyayika/ny-documents": {
+    "widths": [
+      960,
+      1920
+    ],
+    "ratio": 1.6
+  },
+  "nyayika/ny-drafting": {
+    "widths": [
+      960,
+      1920
+    ],
+    "ratio": 1.6
+  },
+  "nyayika/ny-home": {
+    "widths": [
+      960,
+      1920
+    ],
+    "ratio": 1.6
+  },
+  "nyayika/ny-payments": {
+    "widths": [
+      960,
+      1920
+    ],
+    "ratio": 1.6
+  },
+  "nyayika/ny-phone-home": {
+    "widths": [
+      420
+    ],
+    "ratio": 0.4621
+  },
+  "nyayika/ny-registry": {
+    "widths": [
+      960,
+      1920
+    ],
+    "ratio": 1.6
+  },
+  "nyayika/nyayika-adv": {
+    "widths": [
+      960
+    ],
+    "ratio": 1.6
+  },
+  "nyayika/nyayika-cli": {
+    "widths": [
+      960
+    ],
+    "ratio": 1.6
+  },
+  "nyayika/nyc-cases": {
+    "widths": [
+      420,
+      840
+    ],
+    "ratio": 0.4621
+  },
+  "nyayika/nyc-docs": {
+    "widths": [
+      420,
+      840
+    ],
+    "ratio": 0.4621
+  },
+  "nyayika/nyc-home": {
+    "widths": [
+      420,
+      840
+    ],
+    "ratio": 0.4621
+  },
+  "nyayika/nyc-pay": {
+    "widths": [
+      420,
+      840
+    ],
+    "ratio": 0.4621
+  }
+}
