@@ -260,3 +260,74 @@ html.has-cursor textarea {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* ─── Responsive finishing: preserve the editorial grid on small screens ─── */
+html {
+  scroll-padding-top: var(--nav-h);
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: clamp(1.1rem, 5vw, 1.5rem);
+    --nav-h: 4.1rem;
+  }
+
+  .t-display {
+    font-size: clamp(3.2rem, 15vw, 6.8rem);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+  }
+
+  .t-h1 {
+    font-size: clamp(2.5rem, 11vw, 4.8rem);
+  }
+
+  .t-h2 {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+  }
+
+  /* Keep the grain subtle on low-power/mobile devices. */
+  body::after {
+    opacity: 0.025;
+  }
+}
+
+@media (max-width: 380px) {
+  :root {
+    --gutter: 1rem;
+  }
+
+  .t-display {
+    font-size: clamp(2.9rem, 14.5vw, 3.5rem);
+  }
+}
+
+@media (hover: none) {
+  .link-draw {
+    background-size: 0 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+}
