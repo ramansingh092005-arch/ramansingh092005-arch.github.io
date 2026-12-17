@@ -13,9 +13,10 @@ import { Magnetic, Arrow } from '@/components/ui/Interactive';
 export const SECTIONS = [
   { id: 'work', label: 'Work', n: '01' },
   { id: 'systems', label: 'Systems', n: '02' },
-  { id: 'research', label: 'Research', n: '03' },
-  { id: 'record', label: 'Record', n: '04' },
-  { id: 'contact', label: 'Contact', n: '05' },
+  { id: 'github', label: 'GitHub', n: '03' },
+  { id: 'research', label: 'Research', n: '04' },
+  { id: 'record', label: 'Record', n: '05' },
+  { id: 'contact', label: 'Contact', n: '06' },
 ];
 
 function useActiveSection(enabled: boolean) {
