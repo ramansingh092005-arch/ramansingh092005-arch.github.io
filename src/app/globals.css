@@ -262,81 +262,12 @@ html.has-cursor textarea {
 }
 
 
-/* ─── Responsive finishing: preserve the editorial grid on small screens ─── */
-html {
-  scroll-padding-top: var(--nav-h);
-  -webkit-text-size-adjust: 100%;
-}
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-button {
-  touch-action: manipulation;
-}
-
-img,
-svg,
-video,
-canvas {
-  max-width: 100%;
-}
-
-@media (max-width: 767px) {
-  :root {
-    --gutter: clamp(1.1rem, 5vw, 1.5rem);
-    --nav-h: 4.1rem;
-  }
-
-  .t-display {
-    font-size: clamp(3.2rem, 15vw, 6.8rem);
-    line-height: 0.9;
-    letter-spacing: -0.06em;
-  }
-
-  .t-h1 {
-    font-size: clamp(2.5rem, 11vw, 4.8rem);
-  }
-
-  .t-h2 {
-    font-size: clamp(2rem, 8vw, 3.5rem);
-  }
-
-  /* Keep the grain subtle on low-power/mobile devices. */
-  body::after {
-    opacity: 0.025;
-  }
-}
-
-@media (max-width: 380px) {
-  :root {
-    --gutter: 1rem;
-  }
-
-  .t-display {
-    font-size: clamp(2.9rem, 14.5vw, 3.5rem);
-  }
-}
-
-@media (hover: none) {
-  .link-draw {
-    background-size: 0 1px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html:focus-within {
-    scroll-behavior: auto;
-  }
-}
-
-
-/* ─── Final accessibility and small-screen fit ─── */
+/* ─── Responsive and accessibility finishing ─── */
 html {
   min-width: 320px;
   scroll-padding-top: calc(var(--nav-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
 }
 
 a,
@@ -349,6 +280,13 @@ button,
   touch-action: manipulation;
 }
 
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
 :where(a, button, input, textarea, select) {
   scroll-margin-block: calc(var(--nav-h) + 0.75rem);
 }
@@ -358,6 +296,11 @@ button,
 }
 
 @media (max-width: 767px) {
+  :root {
+    --gutter: clamp(1.1rem, 5vw, 1.5rem);
+    --nav-h: 4.1rem;
+  }
+
   .t-display {
     font-size: clamp(2.85rem, 13.5vw, 5.4rem);
     line-height: 0.91;
@@ -378,8 +321,9 @@ button,
     min-height: 3.75rem;
   }
 
-  .px-gutter {
-    scroll-margin-top: var(--nav-h);
+  header button[aria-controls='mobile-menu'] {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
   }
 
   body::after {
@@ -403,14 +347,23 @@ button,
 }
 
 @media (hover: none) and (pointer: coarse) {
-  button,
-  a {
-    min-height: 2.75rem;
+  button {
+    touch-action: manipulation;
+  }
+
+  .link-draw {
+    background-size: 0 1px;
   }
 }
 
 @media (forced-colors: active) {
   :focus-visible {
     outline: 2px solid CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
   }
 }
