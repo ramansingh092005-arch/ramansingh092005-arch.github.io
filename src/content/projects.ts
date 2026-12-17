@@ -95,7 +95,7 @@ export const projects: Project[] = [
     // TODO: describe your exact role on NagarVaani.
     role: 'Team build (Code-Scavengers, IIIT Nagpur).',
     links: [
-      { label: 'Live demo', url: 'https://ramansingh092005-arch.github.io/NagarVaani_Web/', note: 'sample data' },
+      { label: 'Live demo', url: 'https://nagarvaani-web.vercel.app/', note: 'sample data' },
       { label: 'GitHub', url: 'https://github.com/Palakdeep-Singh/NagarVaani_Web' },
     ],
     facts: [
