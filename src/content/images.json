@@ -29,7 +29,8 @@
   },
   "aaspaas/download-page": {
     "widths": [
-      960
+      960,
+      1440
     ],
     "ratio": 1.6
   },
@@ -175,7 +176,8 @@
   },
   "nyayika/ny-phone-home": {
     "widths": [
-      420
+      420,
+      780
     ],
     "ratio": 0.4621
   },
@@ -188,13 +190,15 @@
   },
   "nyayika/nyayika-adv": {
     "widths": [
-      960
+      960,
+      1440
     ],
     "ratio": 1.6
   },
   "nyayika/nyayika-cli": {
     "widths": [
-      960
+      960,
+      1440
     ],
     "ratio": 1.6
   },
@@ -225,5 +229,19 @@
       840
     ],
     "ratio": 0.4621
+  },
+  "recognition/team-banner": {
+    "widths": [
+      960,
+      1600
+    ],
+    "ratio": 1.7778
+  },
+  "recognition/team-venue": {
+    "widths": [
+      420,
+      840
+    ],
+    "ratio": 0.5625
   }
 }

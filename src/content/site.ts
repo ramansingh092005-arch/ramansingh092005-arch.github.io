@@ -15,14 +15,14 @@ export const site = {
   timezone: 'Asia/Kolkata',
   education: { institute: 'IIIT Nagpur', degree: 'B.Tech, Electronics & Communication', years: '2024 — present', cgpa: '8.44' },
   email: 'ramansingh092005@gmail.com',
+  phone: { display: '+91 95194 96877', href: 'tel:+919519496877' },
 } as const;
 
 export type Social = { label: string; handle: string; url: string | null; note?: string };
 
 export const socials: Social[] = [
   { label: 'GitHub', handle: 'ramansingh092005-arch', url: 'https://github.com/ramansingh092005-arch' },
-  // TODO: add your LinkedIn profile URL. The short link on the resume (l1nk.dev/utkarshlinkedin) does not resolve to a profile.
-  { label: 'LinkedIn', handle: 'Utkarsh Singh', url: null },
+  { label: 'LinkedIn', handle: 'utkarsh-singh-a07966274', url: 'https://www.linkedin.com/in/utkarsh-singh-a07966274/' },
 ];
 
 export type Rating = { platform: string; value: string; detail: string; url: string | null };

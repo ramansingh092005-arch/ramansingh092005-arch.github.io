@@ -45,6 +45,14 @@ export function Contact() {
             </button>
           </div>
           <ul className="mt-10 border-t hairline">
+            <li className="border-b hairline">
+              <a href={site.phone.href} className="group flex items-baseline justify-between py-4">
+                <span className="text-[1.35rem] tracking-[-0.02em]">Phone</span>
+                <span className="t-label flex items-center gap-2 tabular-nums opacity-55 transition-opacity group-hover:opacity-100">
+                  {site.phone.display} <Arrow dir="up-right" />
+                </span>
+              </a>
+            </li>
             {socials.filter((s) => s.url).map((s) => (
               <li key={s.label} className="border-b hairline">
                 {s.url ? (

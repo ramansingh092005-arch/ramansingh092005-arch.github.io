@@ -2,6 +2,7 @@ import { experience, recognition, positions, education, toolkit, type RecordRow 
 import { otherWork } from '@/content/projects';
 import { ratings } from '@/content/site';
 import { RevealText, FadeIn } from '@/components/ui/Reveal';
+import { Shot, ClipReveal } from '@/components/ui/Media';
 import { ThemeZone, Arrow } from '@/components/ui/Interactive';
 
 function Group({ title, rows }: { title: string; rows: RecordRow[] }) {
@@ -39,6 +40,21 @@ export function Record() {
       <div className="mt-16 space-y-0">
         <Group title="Experience" rows={experience} />
         <Group title="Recognition" rows={recognition} />
+        <figure className="grid grid-cols-12 gap-x-4 pt-2 pb-10">
+          <div className="col-span-12 grid grid-cols-3 gap-3 md:col-span-8 md:col-start-3">
+            <ClipReveal className="col-span-2">
+              <div className="aspect-[4/3] overflow-hidden rounded-[10px]">
+                <Shot name="recognition/team-banner" alt="Six members of team Code-Scavengers holding a banner that reads: Code-Scavengers, Digital Democracy, IIIT Nagpur" sizes="(min-width: 768px) 44vw, 66vw" className="h-full object-cover object-[42%_50%]" />
+              </div>
+            </ClipReveal>
+            <ClipReveal className="relative col-span-1" delay={0.12}>
+              <div className="absolute inset-0 overflow-hidden rounded-[10px]">
+                <Shot name="recognition/team-venue" alt="The same team of six outside the venue" sizes="(min-width: 768px) 22vw, 33vw" className="h-full object-cover object-[50%_72%]" />
+              </div>
+            </ClipReveal>
+          </div>
+          <figcaption className="t-label col-span-12 mt-4 opacity-55 md:col-span-8 md:col-start-3">Team Code-Scavengers, IIIT Nagpur · Digital Democracy track</figcaption>
+        </figure>
         <Group title="Positions" rows={positions} />
       </div>
 

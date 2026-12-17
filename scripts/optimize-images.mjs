@@ -17,7 +17,8 @@ for (const project of await readdir(SRC)) {
     const { width, height } = await img.metadata();
     const portrait = height > width;
     const widths = (portrait ? [420, 840] : [960, 1920]).filter((w) => w <= width);
-    if (!widths.length) widths.push(width);
+    // Keep the source width too when it falls between the standard sizes (e.g. a 1600px photo).
+    if (!widths.length || (widths[widths.length - 1] < width && width < (portrait ? 840 : 1920))) widths.push(width);
     for (const w of widths) {
       await sharp(path.join(dir, file))
         .resize({ width: w })

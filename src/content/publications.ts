@@ -24,15 +24,19 @@ export type Publication = {
 export const publications: Publication[] = [
   {
     id: 'packetllm',
-    title: 'PacketLLM: A Confidence-Aware Hybrid BERT and LLM Framework for Cross-Network Intrusion Detection',
-    authors: ['Utkarsh Singh', 'et al.'], // TODO: full author list in paper order
+    title: 'PacketLLM: A Confidence-Aware Hybrid BERT and Large Language Model Framework for Cross-Network Intrusion Detection',
+    authors: ['Palakdeep', 'Utkarsh Singh', 'Vivek Singh', 'Yash Yadav', 'Ayush Prajapati'],
     status: 'under-review',
-    venue: 'IEEE (under review)',
+    venue: 'IEEE (under review) · IIIT Nagpur',
     year: '2026',
     abstract:
-      'A two-stage intrusion detector. A fine-tuned SecRoBERTa model classifies network traffic; a confidence-aware router escalates only the ambiguous cases to Llama-3 for a second opinion, keeping the expensive model off the hot path while targeting cross-network generalisation.',
-    highlights: ['Weighted F1 0.81', 'AUC-ROC 0.89', '41.3% BOTNET detection, cross-network'],
-    topics: ['Network security', 'NLP for packets', 'LLM routing'],
+      'Intrusion detectors tend to learn the network they were trained on, not the attack. PacketLLM strips identity out of traffic before the model sees it: IP addresses become internal or external roles, ports become service names, and flow statistics become behaviour signals, so CSV training records and raw PCAP captures share one vocabulary. A security-pretrained SecRoBERTa classifies each window; confident cases take a fast path, while uncertain or anomalous ones go to Llama-3 grounded in MITRE ATT&CK. A three-signal self-supervised detector flags behaviourally novel traffic without attack labels.',
+    highlights: [
+      'Weighted F1 0.81 and AUC-ROC 0.89 on within-dataset validation',
+      '41.3% BOTNET detection when trained on CSV flows and tested on raw PCAP from unseen networks (CTU-13, IoT-23)',
+      '18% of traffic escalated to the LLM; the rest is classified without it',
+    ],
+    topics: ['Network security', 'Identity-free tokenisation', 'Confidence routing', 'Leave-one-dataset-out'],
     note: 'Shortlisted for the final round at NIT Nagpur. Links and DOI will be added on publication.',
   },
 ];
@@ -52,6 +56,6 @@ export const researchThreads = [
   {
     title: 'Learning-based security',
     where: 'PacketLLM · IIIT Nagpur',
-    body: 'Confidence-aware routing between a small fine-tuned classifier and a large model, so the large model is only consulted when it changes the answer.',
+    body: 'Detectors that generalise across networks: identity-free packet tokenisation, and confidence-aware routing so a large model is consulted only when the small one is unsure.',
   },
 ];

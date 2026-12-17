@@ -26,7 +26,7 @@ Pushing to `main` builds and deploys automatically ([.github/workflows/deploy.ym
 | Case study pages | `src/components/case/Case*.tsx` |
 | Colours, type scale, themes | `src/app/globals.css` |
 
-Search for `TODO` in `src/content/` to find details that still need your input (LinkedIn URL, profile links for the coding ratings, your exact role on team projects, the PacketLLM author list).
+Search for `TODO` in `src/content/` to find details that still need your input (profile links for the coding ratings, your exact role on team projects).
 
 ## Adding a paper
 
