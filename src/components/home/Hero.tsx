@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react';
 import { useState } from 'react';
-import { site } from '@/content/site';
+import { site, socials } from '@/content/site';
 import { projects } from '@/content/projects';
 import { RevealText, FadeIn } from '@/components/ui/Reveal';
 import { Shot } from '@/components/ui/Media';
@@ -76,6 +76,33 @@ export function Hero() {
             <button type="button" onClick={() => scrollTo('systems')} className="link-draw px-2 py-3 text-[0.95rem] opacity-80 hover:opacity-100">
               How they’re built
             </button>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t hairline pt-4">
+            {socials.filter((s) => s.url).map((s) => (
+              <a key={s.label} href={s.url!} target="_blank" rel="noreferrer" className="link-draw t-label py-2 opacity-65 transition-opacity hover:opacity-100">
+                {s.label} ↗
+              </a>
+            ))}
+            <button type="button" onClick={() => scrollTo('record')} className="link-draw t-label py-2 opacity-65 transition-opacity hover:opacity-100">
+              Experience &amp; credentials ↓
+            </button>
+          </div>
+          <div className="mt-8 grid grid-cols-3 gap-3 border-t hairline pt-4" aria-label="Selected credentials">
+            <div>
+              <p className="t-label opacity-45">Research</p>
+              <p className="mt-1 text-[0.92rem] font-medium">WorldQuant</p>
+              <p className="t-label mt-1 opacity-45">Quant Researcher</p>
+            </div>
+            <div>
+              <p className="t-label opacity-45">Recognition</p>
+              <p className="mt-1 text-[0.92rem] font-medium">AIR 2</p>
+              <p className="t-label mt-1 opacity-45">India Invents</p>
+            </div>
+            <div>
+              <p className="t-label opacity-45">Education</p>
+              <p className="mt-1 text-[0.92rem] font-medium">IIIT Nagpur</p>
+              <p className="t-label mt-1 opacity-45">B.Tech · ECE</p>
+            </div>
           </div>
         </FadeIn>
 
