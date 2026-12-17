@@ -20,11 +20,20 @@ export function CommandPalette() {
   const inputRef = useRef<HTMLInputElement>(null);
   const filtered = useMemo(() => commands.filter((item) => `${item.label} ${item.detail} ${item.keys}`.toLowerCase().includes(query.toLowerCase())), [query]);
 
+  const openPalette = () => {
+    setQuery('');
+    setOpen(true);
+  };
+
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
-        setOpen((value) => !value);
+        setOpen((value) => {
+          if (value) return false;
+          setQuery('');
+          return true;
+        });
       }
       if (event.key === 'Escape') setOpen(false);
     };
@@ -34,7 +43,6 @@ export function CommandPalette() {
 
   useEffect(() => {
     if (!open) return;
-    setQuery('');
     document.body.style.overflow = 'hidden';
     inputRef.current?.focus();
     return () => { document.body.style.overflow = ''; };
@@ -52,7 +60,7 @@ export function CommandPalette() {
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} aria-label="Open command menu" className="fixed bottom-5 right-5 z-30 hidden items-center gap-2 rounded-full border hairline bg-[var(--page-bg)]/90 px-4 py-3 text-xs shadow-xl backdrop-blur-xl transition-transform hover:-translate-y-1 md:flex">
+      <button type="button" onClick={openPalette} aria-label="Open command menu" className="fixed bottom-5 right-5 z-30 hidden items-center gap-2 rounded-full border hairline bg-[var(--page-bg)]/90 px-4 py-3 text-xs shadow-xl backdrop-blur-xl transition-transform hover:-translate-y-1 md:flex">
         <span className="t-label opacity-70">Quick jump</span>
         <kbd className="rounded border hairline px-1.5 py-0.5 font-mono opacity-60">⌘ K</kbd>
       </button>
@@ -74,7 +82,7 @@ export function CommandPalette() {
             </div>
             <div className="flex items-center justify-between border-t border-white/10 px-4 py-3">
               <span className="t-label opacity-40">Utkarsh Singh</span>
-              <span className="t-label opacity-40">↑ ↓ search · Enter select</span>
+              <span className="t-label opacity-40">Type to filter · Esc close</span>
             </div>
           </section>
         </div>
