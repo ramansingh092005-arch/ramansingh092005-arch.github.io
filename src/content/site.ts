@@ -29,7 +29,7 @@ export type Rating = { platform: string; value: string; detail: string; url: str
 
 // Ratings are from the resume. TODO: add each profile URL to make it a link.
 export const ratings: Rating[] = [
-  { platform: 'CodeChef', value: '4★', detail: 'max rating 1601', url: 'https://www.codechef.com/users/mad_coder_09' },
-  { platform: 'Codeforces', value: '1225', detail: 'Pupil', url: 'https://codeforces.com/profile/utkarsh0402' },
-  { platform: 'LeetCode', value: '1450', detail: 'contest rating', url: 'https://leetcode.com/u/SINGH_UTKAR0402/' },
+  { platform: 'CodeChef', value: '4★', detail: 'max rating 1601', url: null },
+  { platform: 'Codeforces', value: '1225', detail: 'Pupil', url: null },
+  { platform: 'LeetCode', value: '1450', detail: 'contest rating', url: null },
 ];
