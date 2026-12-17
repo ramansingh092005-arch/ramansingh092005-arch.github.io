@@ -5,7 +5,7 @@ export type RecordRow = { when: string; what: string; where: string; detail?: st
 export const experience: RecordRow[] = [
   {
     when: '2026 —',
-    what: 'Researcher',
+    what: 'Quant Researcher',
     where: 'WorldQuant BRAIN · remote',
     detail: 'Alpha signals for global equities: Python signal pipelines, backtests, factor evaluation under risk and turnover limits.',
   },
@@ -24,6 +24,7 @@ export const experience: RecordRow[] = [
 ];
 
 export const recognition: RecordRow[] = [
+  { when: '2026', what: 'Gold Level', where: 'WorldQuant Challenge · WorldQuant BRAIN', detail: 'Certificate of accomplishment' },
   { when: '2026', what: 'All-India Rank 2', where: 'India Invents, Bharat Mandapam', detail: 'CM Dashboard, among 10 lakh+ registrations' },
   { when: '2025', what: 'Finalist', where: 'Smart India Hackathon 2025', detail: 'AdvaBlue: bike accident detection and emergency alerts' },
   { when: '2026', what: 'Semi-finalist', where: 'Flipkart GRiD' },

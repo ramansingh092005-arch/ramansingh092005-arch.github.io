@@ -243,5 +243,26 @@
       840
     ],
     "ratio": 0.5625
+  },
+  "worldquant/wq-gold-certificate": {
+    "widths": [
+      960,
+      1600
+    ],
+    "ratio": 1.7877
+  },
+  "worldquant/wq-kit": {
+    "widths": [
+      960,
+      1280
+    ],
+    "ratio": 1.3333
+  },
+  "worldquant/wq-selection-email": {
+    "widths": [
+      420,
+      840
+    ],
+    "ratio": 0.7143
   }
 }

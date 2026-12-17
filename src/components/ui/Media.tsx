@@ -35,7 +35,7 @@ export function Shot({ name, alt, sizes = '100vw', className, style, priority }:
 export const ratioOf = (name: string) => images[name]?.ratio ?? 16 / 10;
 
 /** Reveals its content with a clip-path wipe as it enters the viewport, and drifts it slightly on scroll. */
-export function ClipReveal({ children, className, from = 'bottom', parallax = 0, delay = 0 }: { children: ReactNode; className?: string; from?: 'bottom' | 'center' | 'left'; parallax?: number; delay?: number }) {
+export function ClipReveal({ children, className, style, from = 'bottom', parallax = 0, delay = 0 }: { children: ReactNode; className?: string; style?: CSSProperties; from?: 'bottom' | 'center' | 'left'; parallax?: number; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], [`${parallax}%`, `${-parallax}%`]);
@@ -44,6 +44,7 @@ export function ClipReveal({ children, className, from = 'bottom', parallax = 0,
     <motion.div
       ref={ref}
       className={cx('overflow-hidden', className)}
+      style={style}
       initial={{ clipPath: initial }}
       whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 0px)' }}
       viewport={{ once: true, margin: '0px 0px -12% 0px' }}

@@ -3,6 +3,9 @@ import { otherWork } from '@/content/projects';
 import { ratings } from '@/content/site';
 import { RevealText, FadeIn } from '@/components/ui/Reveal';
 import { Shot, ClipReveal } from '@/components/ui/Media';
+import images from '@/content/images.json';
+
+const ratioOf = (name: string) => (images as Record<string, { ratio: number }>)[name]?.ratio ?? 1;
 import { ThemeZone, Arrow } from '@/components/ui/Interactive';
 
 function Group({ title, rows }: { title: string; rows: RecordRow[] }) {
@@ -25,6 +28,26 @@ function Group({ title, rows }: { title: string; rows: RecordRow[] }) {
   );
 }
 
+type Photo = { name: string; alt: string };
+
+/** A row of photos at one shared height (each takes width in proportion to its aspect ratio). On phones the first photo gets its own line. */
+function PhotoRow({ photos, caption }: { photos: Photo[]; caption: string }) {
+  return (
+    <figure className="grid grid-cols-12 gap-x-4 pt-2 pb-10">
+      <div className="col-span-12 flex flex-wrap gap-3 md:col-span-8 md:col-start-3 md:flex-nowrap">
+        {photos.map((ph, i) => (
+          <ClipReveal key={ph.name} delay={i * 0.1} className={i === 0 ? 'basis-full md:basis-0' : 'basis-0'} style={{ flexGrow: ratioOf(ph.name) }}>
+            <div className="overflow-hidden rounded-[10px]" style={{ aspectRatio: ratioOf(ph.name) }}>
+              <Shot name={ph.name} alt={ph.alt} sizes="(min-width: 768px) 30vw, 60vw" className="h-full object-cover" />
+            </div>
+          </ClipReveal>
+        ))}
+      </div>
+      <figcaption className="t-label col-span-12 mt-4 opacity-55 md:col-span-8 md:col-start-3">{caption}</figcaption>
+    </figure>
+  );
+}
+
 export function Record() {
   return (
     <ThemeZone theme="default" id="record" aria-labelledby="record-title" className="px-gutter relative scroll-mt-[var(--nav-h)] py-[16vh]">
@@ -39,6 +62,14 @@ export function Record() {
 
       <div className="mt-16 space-y-0">
         <Group title="Experience" rows={experience} />
+        <PhotoRow
+          caption="WorldQuant BRAIN · Gold Level certificate, welcome kit and selection as Quant Researcher"
+          photos={[
+            { name: 'worldquant/wq-gold-certificate', alt: 'WorldQuant BRAIN certificate of accomplishment awarded to Utkarsh Singh for reaching Gold Level in the WorldQuant Challenge' },
+            { name: 'worldquant/wq-kit', alt: 'WorldQuant BRAIN welcome kit: backpack, notebook, umbrella, flask and a welcome card' },
+            { name: 'worldquant/wq-selection-email', alt: 'Email from WorldQuant BRAIN informing Utkarsh Singh of selection as a Quant Researcher' },
+          ]}
+        />
         <Group title="Recognition" rows={recognition} />
         <figure className="grid grid-cols-12 gap-x-4 pt-2 pb-10">
           <div className="col-span-12 grid grid-cols-3 gap-3 md:col-span-8 md:col-start-3">
