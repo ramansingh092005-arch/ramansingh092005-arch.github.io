@@ -2,6 +2,7 @@ import { Hero } from '@/components/home/Hero';
 import { Approach } from '@/components/home/Approach';
 import { Work } from '@/components/home/Work';
 import { Systems } from '@/components/home/Systems';
+import { GithubProof } from '@/components/home/GithubProof';
 import { Research } from '@/components/home/Research';
 import { Record } from '@/components/home/Record';
 import { Contact } from '@/components/home/Contact';
@@ -15,6 +16,7 @@ export default function Home() {
       <Approach />
       <Work />
       <Systems />
+      <GithubProof />
       <Research />
       <Record />
       <Contact />
