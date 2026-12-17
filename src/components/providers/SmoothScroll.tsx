@@ -1,7 +1,7 @@
 'use client';
 
 import Lenis from 'lenis';
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { usePrefersReducedMotion } from '@/lib/hooks';
 
@@ -13,6 +13,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   const reduced = usePrefersReducedMotion();
   const [lenis, setLenis] = useState<Lenis | null>(null);
   const pathname = usePathname();
+  const isInitialLoad = useRef(true);
 
   useEffect(() => {
     if (reduced) return;
@@ -32,15 +33,39 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     };
   }, [reduced]);
 
-  // New page: start at the top (or at the #hash target).
+  // A hard reload always starts at the top. Keep hash navigation for later
+  // client-side route changes, while preventing the browser restoring an old
+  // scroll position behind Lenis.
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+
+    if (isInitialLoad.current) {
+      isInitialLoad.current = false;
+
+      // Remove a stale section hash so a refresh cannot jump back to it.
+      if (window.location.hash) {
+        window.history.replaceState(
+          window.history.state,
+          '',
+          `${window.location.pathname}${window.location.search}`,
+        );
+      }
+
+      if (lenis) lenis.scrollTo(0, { immediate: true });
+      else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      return;
+    }
+
+    // Subsequent client-side navigation may intentionally target a section.
     const hash = window.location.hash;
     const target = hash ? document.querySelector(hash) : null;
     if (lenis) {
       if (target) lenis.scrollTo(target as HTMLElement, { immediate: true, offset: 0 });
       else lenis.scrollTo(0, { immediate: true });
     } else if (target) target.scrollIntoView();
-    else window.scrollTo(0, 0);
+    else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname, lenis]);
 
   return <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>;
