@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { site } from '@/content/site';
 import { getProject } from '@/content/projects';
 import { useClock, cx } from '@/lib/hooks';
@@ -51,6 +51,9 @@ export function Nav() {
   const lenis = useLenis();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
 
@@ -62,12 +65,50 @@ export function Nav() {
   }, []);
 
   useEffect(() => {
-    if (open) lenis?.stop();
-    else lenis?.start();
-    document.body.style.overflow = open ? 'hidden' : '';
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    window.addEventListener('keydown', esc);
-    return () => window.removeEventListener('keydown', esc);
+    if (open) {
+      lenis?.stop();
+      document.body.style.overflow = 'hidden';
+      wasOpen.current = true;
+      menuRef.current?.querySelector<HTMLElement>('a[href], button:not([disabled])')?.focus();
+    } else {
+      lenis?.start();
+      document.body.style.overflow = '';
+      if (wasOpen.current) {
+        menuButtonRef.current?.focus();
+        wasOpen.current = false;
+      }
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!open) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if (event.key !== 'Tab' || !menuRef.current) return;
+
+      const focusable = Array.from(
+        menuRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+      ).filter((element) => element.offsetParent !== null);
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      if (!open) document.body.style.overflow = '';
+    };
   }, [open, lenis]);
 
   const goSection = (id: string) => {
@@ -100,7 +141,7 @@ export function Nav() {
                         e.preventDefault();
                         goSection(s.id);
                       }}
-                      aria-current={active === s.id ? 'true' : undefined}
+                      aria-current={active === s.id ? 'location' : undefined}
                       className="relative flex items-center gap-2 px-3 py-2 text-[0.9rem]"
                     >
                       {active === s.id && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full border hairline bg-[color-mix(in_oklab,var(--page-fg)_6%,transparent)]" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}
@@ -143,7 +184,7 @@ export function Nav() {
                 </TLink>
               )}
             </Magnetic>
-            <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu" className="t-label flex h-10 items-center gap-2 lg:hidden">
+            <button ref={menuButtonRef} type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu" className="t-label flex h-10 items-center gap-2 lg:hidden">
               <span>{open ? 'Close' : 'Menu'}</span>
               <span className="relative block h-[9px] w-5" aria-hidden>
                 <span className={cx('absolute left-0 h-px w-full bg-current transition-transform duration-500', open ? 'top-1 rotate-45' : 'top-0')} />
@@ -158,6 +199,7 @@ export function Nav() {
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={menuRef}
             id="mobile-menu"
             role="dialog"
             aria-modal="true"
