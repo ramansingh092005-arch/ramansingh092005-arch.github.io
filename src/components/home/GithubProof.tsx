@@ -48,7 +48,7 @@ export function GithubProof() {
         const [profile, repositoryList] = await Promise.all([profileResponse.json(), reposResponse.json()]);
         setUser(profile);
         setRepos(repositoryList.filter((repo: GithubRepo) => !repo.name.includes('.github.io')).slice(0, 4));
-      } catch (error) {
+      } catch {
         if (!controller.signal.aborted) setFailed(true);
       } finally {
         if (!controller.signal.aborted) setLoading(false);
