@@ -62,7 +62,7 @@ const tone: Record<string, string> = {
 };
 
 export function CaseNagarvaani() {
-  const demo = p.links.find((l) => l.url.includes('github.io'));
+  const demo = p.links.find((l) => l.label === 'Live demo');
   const repo = p.links.find((l) => l.url.includes('github.com'));
   return (
     <article aria-labelledby="case-title">
