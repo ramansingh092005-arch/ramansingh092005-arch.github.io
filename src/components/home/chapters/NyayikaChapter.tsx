@@ -23,7 +23,7 @@ export function NyayikaChapter() {
           <span className="text-right md:text-left">In re: the paper register</span>
           <span className="hidden md:block">{p.domain}</span>
           <span className="hidden items-center justify-end gap-2 md:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden /> Live on Render
+            <span className="mark" data-tone="live" aria-hidden /> Live on Render
           </span>
         </div>
       </div>

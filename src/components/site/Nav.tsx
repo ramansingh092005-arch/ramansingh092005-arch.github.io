@@ -122,6 +122,15 @@ export function Nav() {
           )}
 
           <div className="flex items-center gap-5">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('index:open'))}
+              aria-label="Open site index"
+              aria-keyshortcuts="Meta+K Control+K /"
+              className="t-label group hidden items-center gap-2 opacity-60 transition-opacity hover:opacity-100 md:flex"
+            >
+              Index <kbd className="transition-colors group-hover:border-current">⌘K</kbd>
+            </button>
             <span className="t-label hidden tabular-nums opacity-60 xl:inline" suppressHydrationWarning>
               {time ? `IST ${time}` : 'IST'}
             </span>
@@ -200,6 +209,7 @@ export function Nav() {
             </nav>
             <div className="px-gutter t-label flex items-center justify-between pb-8 opacity-60">
               <span suppressHydrationWarning>{time ? `IST ${time}` : 'IST'}</span>
+              <button type="button" onClick={() => { setOpen(false); setTimeout(() => window.dispatchEvent(new Event('index:open')), 450); }}>Search</button>
               <a href={`mailto:${site.email}`}>Email</a>
             </div>
           </motion.div>

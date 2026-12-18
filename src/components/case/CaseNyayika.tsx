@@ -53,7 +53,7 @@ export function CaseNyayika() {
           <span>Matter {p.index} / {p.year}</span>
           <span className="text-right md:text-left">In re: the paper register</span>
           <span className="hidden md:block">{p.domain}</span>
-          <span className="hidden items-center justify-end gap-2 md:flex"><span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden />Live</span>
+          <span className="hidden items-center justify-end gap-2 md:flex"><span className="mark" data-tone="live" aria-hidden />Live</span>
         </div>
         <div className="mt-[7vh] grid grid-cols-12 gap-x-4 gap-y-6">
           <div className="col-span-12 lg:col-span-9">

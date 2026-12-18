@@ -45,7 +45,7 @@ export function RevealText({ text, as: Tag = 'h2', className, emClassName = 't-s
                 return (
                   <span key={`${si}-${wi}`} className="inline-block overflow-hidden pb-[0.08em] align-top -mb-[0.08em]">
                     <motion.span
-                      className={cx('inline-block will-change-transform', seg.em && emClassName)}
+                      className={cx('word inline-block will-change-transform', seg.em && emClassName)}
                       initial={{ y: '108%' }}
                       animate={inView ? { y: '0%' } : { y: '108%' }}
                       transition={{ duration: 1.05, delay: d, ease: [0.16, 1, 0.3, 1] }}

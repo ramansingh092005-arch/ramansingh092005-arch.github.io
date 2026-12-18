@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { site } from '@/content/site';
 import { projects } from '@/content/projects';
 import { RevealText, FadeIn } from '@/components/ui/Reveal';
@@ -9,7 +9,7 @@ import { Shot } from '@/components/ui/Media';
 import { Arrow } from '@/components/ui/Interactive';
 import { TLink } from '@/components/providers/PageTransition';
 import { useScrollTo } from '@/components/providers/SmoothScroll';
-import { useFinePointer, cx } from '@/lib/hooks';
+import { useFinePointer, usePrefersReducedMotion, cx } from '@/lib/hooks';
 import { SystemField, type ClusterId } from './SystemField';
 
 export const THEME_COLOR: Record<string, { color: string; ink: string }> = {
@@ -18,7 +18,6 @@ export const THEME_COLOR: Record<string, { color: string; ink: string }> = {
   nagarvaani: { color: 'var(--color-nv-bg)', ink: '#e6edf2' },
 };
 
-const TONE: Record<string, string> = { live: 'bg-emerald-400', beta: 'bg-amber-400', demo: 'bg-sky-300' };
 
 export function Hero() {
   const [focus, setFocus] = useState<ClusterId | null>(null);
@@ -28,6 +27,25 @@ export function Hero() {
   const py = useMotionValue(0);
   const sx = useSpring(px, { stiffness: 260, damping: 28 });
   const sy = useSpring(py, { stiffness: 260, damping: 28 });
+  const reduced = usePrefersReducedMotion();
+  const headline = useRef<HTMLHeadingElement>(null);
+
+  // Words near the pointer open up along the variable font's width and weight axes; the rest settle back.
+  const flex = (x: number | null, y = 0) => {
+    if (!fine || reduced || !headline.current) return;
+    headline.current.querySelectorAll<HTMLElement>('.word:not(.t-serif)').forEach((w) => {
+      if (x === null) {
+        w.style.fontStretch = '';
+        w.style.fontWeight = '';
+        return;
+      }
+      const r = w.getBoundingClientRect();
+      const d = Math.hypot(x - (r.left + r.width / 2), (y - (r.top + r.height / 2)) * 1.6);
+      const k = Math.max(0, 1 - d / (window.innerWidth * 0.32));
+      w.style.fontStretch = `${(86 + k * 14).toFixed(1)}%`;
+      w.style.fontWeight = String(Math.round(470 + k * 160));
+    });
+  };
 
   return (
     <section id="top" aria-label="Introduction" className="relative flex min-h-[100svh] flex-col overflow-hidden pt-[var(--nav-h)]">
@@ -48,7 +66,7 @@ export function Hero() {
 
       {/* Headline */}
       <div className="px-gutter relative mt-[4vh] md:mt-[3.5vh]">
-        <h1 className="t-display" aria-label="I build systems that solve real problems.">
+        <h1 ref={headline} className="t-display t-flex" onPointerMove={(e) => flex(e.clientX, e.clientY)} onPointerLeave={() => flex(null)} aria-label="I build systems that solve real problems.">
           <RevealText as="span" className="block" text="I build systems" delay={0.15} breaks={false} />
           <RevealText as="span" className="block md:pl-[8.5vw]" text="that solve *real*" emClassName="t-serif italic text-[var(--page-accent)] pr-[0.06em]" delay={0.3} breaks={false} />
           <RevealText as="span" className="block" text="problems." delay={0.45} breaks={false} />
@@ -58,7 +76,7 @@ export function Hero() {
       {/* Lower band: intro + index */}
       <div className="px-gutter relative mt-auto grid grid-cols-12 gap-x-4 gap-y-10 pt-10 pb-8 md:pt-8 md:pb-[4vh]">
         <FadeIn className="col-span-12 md:col-span-5 lg:col-span-4" delay={0.8}>
-          <p className="t-label mb-4 flex items-center gap-2 opacity-70"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" aria-hidden />Now: building Nyayika</p>
+          <p className="t-label mb-4 flex items-center gap-2 opacity-70"><span className="mark" data-tone="live" aria-hidden />Now: building Nyayika</p>
           <p className="max-w-[30rem] text-[clamp(1.05rem,1.35vw,1.35rem)] leading-[1.38] tracking-[-0.012em] text-balance">
             Products for workflows that still run on paper, phone calls and memory: a law office, a corner shop, a grievance desk. From the first conversation to the deployed system.
           </p>
@@ -111,7 +129,7 @@ export function Hero() {
                   </span>
                   <span className="t-label hidden text-right opacity-55 md:block">{p.tag}</span>
                   <span className="t-label flex items-center justify-end gap-2 opacity-80">
-                    <span className={cx('h-1.5 w-1.5 rounded-full', TONE[p.status.tone])} aria-hidden />
+                    <span className="mark" data-tone={p.status.tone} aria-hidden />
                     {p.status.label}
                   </span>
                 </TLink>

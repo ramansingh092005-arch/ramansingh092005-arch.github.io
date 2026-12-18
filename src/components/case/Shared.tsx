@@ -16,7 +16,7 @@ export function SectionHead({ label, title, lede, id }: { label: string; title: 
   return (
     <div className="grid grid-cols-12 gap-x-4 gap-y-6">
       <div className="col-span-12 md:col-span-3">
-        <p className="t-label opacity-60 md:sticky md:top-28">{label}</p>
+        <p className="t-label opacity-60 md:sticky md:top-28" data-chapter={id}>{label}</p>
       </div>
       <div className="col-span-12 md:col-span-9">
         <RevealText id={id} as="h2" className="t-h2 max-w-[20ch]" text={title} />
