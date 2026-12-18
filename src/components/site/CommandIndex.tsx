@@ -15,7 +15,7 @@ export const openIndex = () => window.dispatchEvent(new Event('index:open'));
 
 type Item = { group: string; label: string; hint?: string; run: () => void; external?: boolean };
 
-const INK = { color: 'var(--color-paper)', ink: 'var(--color-ink)' };
+const INK = { color: 'var(--color-ink)', ink: 'var(--color-paper)' };
 
 /** Loose subsequence match, scored so that contiguous and early hits rank first. */
 function score(q: string, text: string) {

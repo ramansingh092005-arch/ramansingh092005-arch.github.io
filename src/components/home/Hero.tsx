@@ -1,15 +1,16 @@
 'use client';
 
-import { motion } from 'motion/react';
-import { useRef, useState, type CSSProperties } from 'react';
+import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react';
+import { useRef, useState } from 'react';
 import { site } from '@/content/site';
-import { projects, type Project } from '@/content/projects';
+import { projects } from '@/content/projects';
 import { RevealText, FadeIn } from '@/components/ui/Reveal';
 import { Shot } from '@/components/ui/Media';
 import { Arrow } from '@/components/ui/Interactive';
 import { TLink } from '@/components/providers/PageTransition';
 import { useScrollTo } from '@/components/providers/SmoothScroll';
 import { useFinePointer, usePrefersReducedMotion, cx } from '@/lib/hooks';
+import { SystemField, type ClusterId } from './SystemField';
 
 export const THEME_COLOR: Record<string, { color: string; ink: string }> = {
   nyayika: { color: 'var(--color-ny-bg)', ink: 'var(--color-ny-ink)' },
@@ -17,27 +18,22 @@ export const THEME_COLOR: Record<string, { color: string; ink: string }> = {
   nagarvaani: { color: 'var(--color-nv-bg)', ink: '#e6edf2' },
 };
 
-/** What each product replaced, in the words the case studies use. Struck through in ballpoint as the page opens. */
-const REPLACED: Record<Project['slug'], string> = {
-  nyayika: 'A hearing register and one lawyer’s memory',
-  aaspaas: 'A credit notebook behind the counter',
-  nagarvaani: 'A complaint waiting on someone’s desk',
-};
-
-/** Columns step down the page like entries in a ledger, not a row of identical cards. */
-const OFFSET = ['lg:mt-0', 'lg:mt-[12vh]', 'lg:mt-[5vh]'];
 
 export function Hero() {
-  const [focus, setFocus] = useState<Project['slug'] | null>(null);
+  const [focus, setFocus] = useState<ClusterId | null>(null);
   const fine = useFinePointer();
-  const reduced = usePrefersReducedMotion();
   const scrollTo = useScrollTo();
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const sx = useSpring(px, { stiffness: 260, damping: 28 });
+  const sy = useSpring(py, { stiffness: 260, damping: 28 });
+  const reduced = usePrefersReducedMotion();
   const headline = useRef<HTMLHeadingElement>(null);
 
   // Words near the pointer open up along the variable font's width and weight axes; the rest settle back.
   const flex = (x: number | null, y = 0) => {
     if (!fine || reduced || !headline.current) return;
-    headline.current.querySelectorAll<HTMLElement>('.word').forEach((w) => {
+    headline.current.querySelectorAll<HTMLElement>('.word:not(.t-serif)').forEach((w) => {
       if (x === null) {
         w.style.fontStretch = '';
         w.style.fontWeight = '';
@@ -45,119 +41,126 @@ export function Hero() {
       }
       const r = w.getBoundingClientRect();
       const d = Math.hypot(x - (r.left + r.width / 2), (y - (r.top + r.height / 2)) * 1.6);
-      const k = Math.max(0, 1 - d / (window.innerWidth * 0.3));
-      w.style.fontStretch = `${(72 + k * 28).toFixed(1)}%`;
-      w.style.fontWeight = String(Math.round(520 + k * 160));
+      const k = Math.max(0, 1 - d / (window.innerWidth * 0.32));
+      w.style.fontStretch = `${(86 + k * 14).toFixed(1)}%`;
+      w.style.fontWeight = String(Math.round(470 + k * 160));
     });
   };
 
   return (
-    <section id="top" aria-label="Introduction" className="relative pt-[var(--nav-h)]">
-      <div className="px-gutter grid grid-cols-12 gap-x-4 gap-y-10 pt-[5vh] md:pt-[5vh]">
-        <div className="col-span-12 lg:col-span-8">
-          <FadeIn y={8}>
-            <p className="t-label mb-7 opacity-60">
-              {site.role} — {site.education.institute}, B.Tech ECE
-            </p>
-          </FadeIn>
-          <h1
-            ref={headline}
-            className="t-display t-flex"
-            onPointerMove={(e) => flex(e.clientX, e.clientY)}
-            onPointerLeave={() => flex(null)}
-            aria-label="I build systems that solve real problems."
-          >
-            <RevealText as="span" className="block" text="I build systems" delay={0.1} breaks={false} />
-            <RevealText as="span" className="block" text="that solve real" delay={0.22} breaks={false} />
-            <RevealText as="span" className="block" text="problems." delay={0.34} breaks={false} />
-          </h1>
-        </div>
+    <section id="top" aria-label="Introduction" className="relative flex min-h-[100svh] flex-col overflow-hidden pt-[var(--nav-h)]">
+      {/* Living diagram: sits behind the right of the composition */}
+      <SystemField focus={focus} className="pointer-events-none absolute top-[8%] right-[-12%] h-[62%] w-[95%] opacity-70 md:top-[6%] md:right-[-4%] md:h-[78%] md:w-[62%] md:opacity-100" />
 
-        <FadeIn className="col-span-12 self-end md:col-span-7 lg:col-span-4 lg:pb-3" delay={0.6}>
-          <p className="t-label mb-4 flex items-center gap-2 opacity-70">
-            <span className="mark" data-tone="live" aria-hidden />
-            Now: building Nyayika
-          </p>
-          <p className="max-w-[32rem] text-[clamp(1.05rem,1.25vw,1.25rem)] leading-[1.42] text-balance">
+      {/* Top rail */}
+      <div className="px-gutter relative mt-[3vh] grid grid-cols-12 gap-x-4 md:mt-[4.5vh]">
+        <FadeIn className="col-span-12 flex items-center gap-4 md:col-span-6" y={10}>
+          <span className="t-label tracking-[0.28em]">{site.role}</span>
+          <span className="h-px flex-1 max-w-[14rem] bg-current opacity-25" aria-hidden />
+        </FadeIn>
+        <FadeIn className="col-span-6 col-start-10 hidden text-right text-[0.92rem] leading-relaxed md:block" delay={0.5} y={10}>
+          <p>Build&ensp;·&ensp;Ship&ensp;·&ensp;Iterate</p>
+          <p className="opacity-55">{site.education.institute} · B.Tech ECE</p>
+        </FadeIn>
+      </div>
+
+      {/* Headline */}
+      <div className="px-gutter relative mt-[4vh] md:mt-[3.5vh]">
+        <h1 ref={headline} className="t-display t-flex" onPointerMove={(e) => flex(e.clientX, e.clientY)} onPointerLeave={() => flex(null)} aria-label="I build systems that solve real problems.">
+          <RevealText as="span" className="block" text="I build systems" delay={0.15} breaks={false} />
+          <RevealText as="span" className="block md:pl-[8.5vw]" text="that solve *real*" emClassName="t-serif italic text-[var(--page-accent)] pr-[0.06em]" delay={0.3} breaks={false} />
+          <RevealText as="span" className="block" text="problems." delay={0.45} breaks={false} />
+        </h1>
+      </div>
+
+      {/* Lower band: intro + index */}
+      <div className="px-gutter relative mt-auto grid grid-cols-12 gap-x-4 gap-y-10 pt-10 pb-8 md:pt-8 md:pb-[4vh]">
+        <FadeIn className="col-span-12 md:col-span-5 lg:col-span-4" delay={0.8}>
+          <p className="t-label mb-4 flex items-center gap-2 opacity-70"><span className="mark" data-tone="live" aria-hidden />Now: building Nyayika</p>
+          <p className="max-w-[30rem] text-[clamp(1.05rem,1.35vw,1.35rem)] leading-[1.38] tracking-[-0.012em] text-balance">
             Products for workflows that still run on paper, phone calls and memory: a law office, a corner shop, a grievance desk. From the first conversation to the deployed system.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <div className="mt-7 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => scrollTo('work')}
-              className="group flex items-center gap-3 bg-[var(--page-fg)] py-3 pr-4 pl-5 text-[0.95rem] font-medium text-[var(--page-bg)]"
+              className="group flex items-center gap-3 rounded-full bg-[var(--page-fg)] py-3 pr-4 pl-5 text-[0.95rem] font-medium text-[var(--page-bg)]"
             >
               Explore the work
-              <Arrow dir="down" className="transition-transform duration-500 group-hover:translate-y-0.5" />
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-[var(--page-bg)] text-[var(--page-fg)] transition-transform duration-500 group-hover:rotate-90">
+                <Arrow />
+              </span>
             </button>
-            <button type="button" onClick={() => scrollTo('systems')} className="link-draw py-3 text-[0.95rem]">
+            <button type="button" onClick={() => scrollTo('systems')} className="link-draw px-2 py-3 text-[0.95rem] opacity-80 hover:opacity-100">
               How they’re built
             </button>
           </div>
         </FadeIn>
-      </div>
 
-      {/* The ledger: what each product replaced, struck through, and the working system beneath it. */}
-      <div className="px-gutter mt-[9vh] pb-[12vh] lg:mt-[7vh]">
-        <div className="t-label flex items-baseline justify-between border-t hairline pt-3 opacity-60">
-          <span>What each one replaced</span>
-          <span>{String(projects.length).padStart(2, '0')} products</span>
-        </div>
-        <ul className="mt-8 grid gap-y-12 lg:grid-cols-3 lg:gap-x-[var(--gutter)]" onPointerLeave={() => setFocus(null)}>
-          {projects.map((p, i) => (
-            <li key={p.slug} className={cx(OFFSET[i], 'transition-opacity duration-500', focus && focus !== p.slug && 'lg:opacity-40')}>
-              <TLink
-                href={`/work/${p.slug}/`}
-                transition={{ label: p.name, ...THEME_COLOR[p.slug] }}
-                data-cursor="view"
-                data-cursor-label="Open"
-                onPointerEnter={() => setFocus(p.slug)}
-                onFocus={() => setFocus(p.slug)}
-                onBlur={() => setFocus(null)}
-                className="group grid grid-cols-[1fr_38%] gap-x-4 gap-y-3 md:grid-cols-[1fr_44%] md:gap-x-8 lg:block"
-              >
-                <div className="t-label col-span-2 flex items-center justify-between opacity-70">
-                  <span>
-                    {p.index} · {p.tag}
+        <FadeIn className="col-span-12 md:col-span-7 md:col-start-6 lg:col-span-6 lg:col-start-7" delay={0.95}>
+          <div className="mb-3 flex items-center justify-between">
+            <span className="t-label opacity-55">Selected work</span>
+            <span className="t-label opacity-35">{String(projects.length).padStart(2, '0')} products</span>
+          </div>
+          <ul
+            className="border-t hairline"
+            onPointerMove={(e) => {
+              px.set(e.clientX);
+              py.set(e.clientY);
+            }}
+            onPointerLeave={() => setFocus(null)}
+          >
+            {projects.map((p) => (
+              <li key={p.slug} className="border-b hairline">
+                <TLink
+                  href={`/work/${p.slug}/`}
+                  transition={{ label: p.name, ...THEME_COLOR[p.slug] }}
+                  data-cursor="view"
+                  data-cursor-label="Open"
+                  onPointerEnter={() => setFocus(p.slug)}
+                  onFocus={() => setFocus(p.slug)}
+                  onBlur={() => setFocus(null)}
+                  className={cx('group grid grid-cols-[2.2rem_1fr_auto] items-baseline gap-x-3 py-4 transition-opacity duration-500 md:grid-cols-[2.6rem_1fr_auto_auto] md:py-[min(1.05rem,1.6vh)]', focus && focus !== p.slug && 'opacity-35')}
+                >
+                  <span className="t-label opacity-50">{p.index}</span>
+                  <span className="flex items-baseline gap-3">
+                    <span className="text-[clamp(1.5rem,2.4vw,2.2rem)] leading-none font-medium tracking-[-0.035em] transition-transform duration-500 group-hover:translate-x-2">{p.name}</span>
+                    <span className="t-serif hidden text-[1.05rem] italic opacity-0 transition-opacity duration-500 group-hover:opacity-60 sm:inline">{p.devanagari}</span>
                   </span>
-                  <span className="flex items-center gap-2">
+                  <span className="t-label hidden text-right opacity-55 md:block">{p.tag}</span>
+                  <span className="t-label flex items-center justify-end gap-2 opacity-80">
                     <span className="mark" data-tone={p.status.tone} aria-hidden />
                     {p.status.label}
                   </span>
-                </div>
-                <p className="text-[clamp(1.05rem,1.3vw,1.3rem)] leading-[1.3] tracking-[-0.01em] text-balance lg:mt-4 lg:min-h-[2.6em]">
-                  <span className="sr-only">Replaced: </span>
-                  <span className="strike text-[var(--page-mute)]" style={{ '--d': `${1.1 + i * 0.28}s` } as CSSProperties}>
-                    {REPLACED[p.slug]}
-                  </span>
-                </p>
-                <motion.div
-                  className="plate col-start-2 row-span-2 row-start-2 overflow-hidden lg:mt-5"
-                  initial={{ clipPath: 'inset(0% 0% 100% 0%)' }}
-                  animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-                  transition={{ duration: 1.1, delay: 1.5 + i * 0.18, ease: [0.76, 0, 0.24, 1] }}
-                >
-                  <div className="aspect-[4/5] overflow-hidden md:aspect-[4/3] lg:aspect-[16/11]">
-                    <Shot
-                      name={p.cover}
-                      alt=""
-                      sizes="(min-width: 768px) 30vw, 38vw"
-                      priority={i === 0}
-                      className="h-full object-cover object-top transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.035]"
-                    />
-                  </div>
-                </motion.div>
-                <div className="col-start-1 lg:mt-4 lg:flex lg:items-baseline lg:justify-between lg:gap-4">
-                  <span className="block text-[clamp(1.7rem,2.5vw,2.5rem)] leading-none font-[580] tracking-[-0.035em] [font-stretch:82%]">
-                    {p.name}
-                    <Arrow className="ml-2 inline-block -translate-x-1 text-[0.6em] opacity-0 transition-[opacity,transform] duration-500 group-hover:translate-x-0 group-hover:opacity-100" />
-                  </span>
-                  <span className="t-label mt-2 block opacity-55 lg:mt-0 lg:text-right">{p.domain}</span>
-                </div>
-              </TLink>
-            </li>
-          ))}
-        </ul>
+                </TLink>
+              </li>
+            ))}
+          </ul>
+        </FadeIn>
+      </div>
+
+      {/* Floating preview that follows the pointer over the index (desktop only) */}
+      {fine && (
+        <motion.div aria-hidden className="pointer-events-none fixed top-0 left-0 z-30 hidden w-[22rem] md:block" style={{ x: sx, y: sy, translateX: '-115%', translateY: '-50%' }}>
+          <AnimatePresence mode="popLayout">
+            {focus && (
+              <motion.div
+                key={focus}
+                initial={{ clipPath: 'inset(50% 50% 50% 50% round 8px)', opacity: 0.6 }}
+                animate={{ clipPath: 'inset(0% 0% 0% 0% round 8px)', opacity: 1 }}
+                exit={{ clipPath: 'inset(50% 50% 50% 50% round 8px)', opacity: 0 }}
+                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                className="overflow-hidden shadow-2xl"
+              >
+                <Shot name={projects.find((p) => p.slug === focus)!.cover} alt="" sizes="22rem" />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
+      )}
+
+      <div aria-hidden className="t-label absolute right-[calc(var(--gutter)*0.5)] bottom-28 hidden origin-bottom-right rotate-90 items-center gap-3 opacity-40 xl:flex">
+        Scroll to explore <span className="block h-px w-10 bg-current" />
       </div>
     </section>
   );

@@ -20,7 +20,7 @@ function Paper({ p, n }: { p: Publication; n: number }) {
       </div>
       <div className="col-span-12 md:col-span-7">
         <p className="t-label mb-4 opacity-55">{[p.venue, p.year].filter(Boolean).join(' · ')}</p>
-        <h3 id={`pub-${p.id}`} className="text-[clamp(1.6rem,2.6vw,2.6rem)] leading-[1.04] font-[540] tracking-[-0.03em] [font-stretch:84%]">{p.title}</h3>
+        <h3 id={`pub-${p.id}`} className="t-serif text-[clamp(1.6rem,2.7vw,2.6rem)] leading-[1.04] tracking-[-0.015em]">{p.title}</h3>
         <p className="mt-4 text-[0.95rem] opacity-70">
           {p.authors.map((a, i) => (
             <span key={a}>
@@ -42,7 +42,7 @@ function Paper({ p, n }: { p: Publication; n: number }) {
         )}
         <div className="mt-5 flex flex-wrap gap-2">
           {p.topics.map((t) => (
-            <span key={t} className="t-label border hairline px-2.5 py-1 opacity-70">{t}</span>
+            <span key={t} className="t-label rounded-full border hairline px-2.5 py-1 opacity-70">{t}</span>
           ))}
         </div>
         {links.length > 0 && (
@@ -66,7 +66,7 @@ export function Research() {
     <ThemeZone theme="default" id="research" aria-labelledby="research-title" className="px-gutter relative scroll-mt-[var(--nav-h)] py-[16vh]">
       <div className="grid grid-cols-12 gap-x-4 gap-y-8">
         <div className="col-span-12 md:col-span-3">
-          <p className="t-label opacity-55"><span className="bracket">03</span>Research &amp; publications</p>
+          <p className="t-label opacity-55"><span className="bracket">03</span> Research &amp; publications</p>
         </div>
         <div className="col-span-12 md:col-span-9">
           <RevealText id="research-title" as="h2" className="t-h1 max-w-[15ch]" text="Applied research, / *measured honestly.*" />

@@ -48,7 +48,7 @@ export function NyayikaChapter() {
             </FadeIn>
           ))}
           <FadeIn className="flex flex-wrap gap-x-6 gap-y-3 pt-4">
-            <TLink href="/work/nyayika/" transition={{ label: p.name, ...THEME_COLOR.nyayika }} className="group inline-flex items-center gap-3 bg-[var(--color-ny-ink)] py-3 pr-4 pl-5 text-[0.95rem] text-[var(--color-ny-bg)]">
+            <TLink href="/work/nyayika/" transition={{ label: p.name, ...THEME_COLOR.nyayika }} className="group inline-flex items-center gap-3 rounded-full bg-[var(--color-ny-ink)] py-3 pr-4 pl-5 text-[0.95rem] text-[var(--color-ny-bg)]">
               Read the case study <Arrow className="transition-transform duration-500 group-hover:translate-x-1" />
             </TLink>
             {p.links.map((l) => (

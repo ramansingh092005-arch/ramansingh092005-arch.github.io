@@ -70,11 +70,11 @@ export function CaseAaspaas() {
             </p>
             <h1 id="case-title" className="relative">
               <RevealText as="span" className="block text-[clamp(4.4rem,19vw,19rem)] leading-[0.8] font-semibold tracking-[-0.07em]" text={p.name} breaks={false} />
-              <span lang="hi" className="absolute right-0 bottom-[8%] hidden text-[clamp(2rem,5vw,5rem)] font-semibold text-[var(--color-aa-marigold)] md:block">{p.devanagari}</span>
+              <span className="t-serif absolute right-0 bottom-[8%] hidden text-[clamp(2rem,5vw,5rem)] italic text-[var(--color-aa-marigold)] md:block">{p.devanagari}</span>
             </h1>
           </div>
           <FadeIn className="col-span-12 md:col-span-6" delay={0.3}>
-            <p className="text-[clamp(1.7rem,3vw,2.8rem)] leading-[1.02] font-[560] tracking-[-0.035em] [font-stretch:78%]">{p.oneLiner}</p>
+            <p className="t-serif text-[clamp(1.7rem,3vw,2.8rem)] leading-[1.05] italic">{p.oneLiner}</p>
           </FadeIn>
           <FadeIn className="col-span-12 md:col-span-5 md:col-start-8" delay={0.4}>
             <p className="t-lede opacity-80">{p.summary}</p>
@@ -124,7 +124,7 @@ export function CaseAaspaas() {
         <div className="mt-14 grid md:grid-cols-2">
           <div className="px-gutter border-t hairline py-12 md:border-r">
             <p className="t-label mb-3 text-[var(--color-aa-marigold)]">Customer app</p>
-            <h3 className="t-h2 mb-8">Find it nearby. <span className="em">Pick it up.</span></h3>
+            <h3 className="t-h2 mb-8">Find it nearby. <span className="t-serif italic">Pick it up.</span></h3>
             <ul className="mb-10 space-y-3">
               {['Dukaans near you, nearest first, with what is in stock', 'Type a parchi (your list) and it is matched to the shop’s catalogue', 'Order for pickup and get told when it is ready', 'Scan the counter QR and pay; keep receipts'].map((x) => (
                 <li key={x} className="border-b hairline pb-3">{x}</li>
@@ -137,7 +137,7 @@ export function CaseAaspaas() {
           </div>
           <div className="px-gutter border-t hairline bg-black/10 py-12">
             <p className="t-label mb-3 text-[var(--color-aa-leaf)]">Shopkeeper app</p>
-            <h3 className="t-h2 mb-8">Run the counter. <span className="em">Keep the khata.</span></h3>
+            <h3 className="t-h2 mb-8">Run the counter. <span className="t-serif italic">Keep the khata.</span></h3>
             <ul className="mb-10 space-y-3">
               {['Register the shop and pin it on the map', 'Accept orders, pack, mark ready, check the pickup code', 'Barcode stock-in, expiry and shortfall alerts', 'Dynamic counter QR, cash entries, daily cash/UPI split, credit ledger'].map((x) => (
                 <li key={x} className="border-b hairline pb-3">{x}</li>

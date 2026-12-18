@@ -55,27 +55,29 @@ export function ClipReveal({ children, className, style, from = 'bottom', parall
   );
 }
 
-/**
- * A screen shown as a plate: hairline edge, no imitation browser chrome. The address/title the
- * frame used to carry becomes a caption under the image, set like a figure note.
- */
+/** Minimal desktop browser chrome around a screenshot. */
 export function BrowserFrame({ children, url, className, tone = 'light' }: { children: ReactNode; url: string; className?: string; tone?: 'light' | 'dark' }) {
+  const dark = tone === 'dark';
   return (
-    <figure className={cx('group/plate', className)} data-tone={tone}>
-      <div className="plate overflow-hidden">{children}</div>
-      <figcaption className="t-label mt-2.5 flex items-baseline gap-3 opacity-55">
-        <span aria-hidden className="h-px w-5 translate-y-[-0.25em] bg-current transition-[width] duration-700 group-hover/plate:w-9" />
-        <span className="truncate">{url}</span>
-      </figcaption>
+    <figure className={cx('overflow-hidden rounded-[10px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.45)]', dark ? 'bg-[#151b22] ring-1 ring-white/10' : 'bg-white ring-1 ring-black/10', className)}>
+      <div className={cx('flex items-center gap-3 border-b px-3.5 py-2.5', dark ? 'border-white/10' : 'border-black/8')}>
+        <span className="flex gap-1.5" aria-hidden>
+          {[0, 1, 2].map((i) => (
+            <span key={i} className={cx('h-2 w-2 rounded-full', dark ? 'bg-white/20' : 'bg-black/15')} />
+          ))}
+        </span>
+        <span className={cx('t-label truncate !tracking-[0.04em] normal-case', dark ? 'text-white/45' : 'text-black/45')}>{url}</span>
+      </div>
+      {children}
     </figure>
   );
 }
 
-/** A phone capture with a hairline edge and soft corners; the screenshots are already full-bleed device captures. */
+/** Rounded phone silhouette. Screenshots are already full-bleed device captures. */
 export function PhoneFrame({ children, className, style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
   return (
-    <figure className={cx('plate overflow-hidden rounded-[1.1rem]', className)} style={style}>
-      {children}
+    <figure className={cx('overflow-hidden rounded-[2rem] bg-black p-[5px] shadow-[0_40px_70px_-25px_rgba(0,0,0,0.55)] ring-1 ring-white/10', className)} style={style}>
+      <div className="overflow-hidden rounded-[1.7rem]">{children}</div>
     </figure>
   );
 }

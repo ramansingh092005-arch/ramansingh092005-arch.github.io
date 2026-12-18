@@ -194,7 +194,7 @@ export function NextProject({ slug }: { slug: Project['slug'] }) {
         <span className="t-serif mt-4 block text-[1.4rem] italic opacity-70">{n.oneLiner}</span>
       </TLink>
       <div className="t-label mt-16 flex flex-wrap justify-between gap-4 opacity-55">
-        <TLink href="/" className="link-draw" transition={{ label: 'Index', color: 'var(--color-paper)', ink: 'var(--color-ink)' }}>← Back to the index</TLink>
+        <TLink href="/" className="link-draw" transition={{ label: 'Index', color: 'var(--color-ink)', ink: 'var(--color-paper)' }}>← Back to the index</TLink>
         <span>© {new Date().getFullYear()} Utkarsh Singh</span>
       </div>
     </section>
