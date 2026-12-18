@@ -37,7 +37,7 @@ function PhotoRow({ photos, caption }: { photos: Photo[]; caption: string }) {
       <div className="col-span-12 flex flex-wrap gap-3 md:col-span-8 md:col-start-3 md:flex-nowrap">
         {photos.map((ph, i) => (
           <ClipReveal key={ph.name} delay={i * 0.1} className={i === 0 ? 'basis-full md:basis-0' : 'basis-0'} style={{ flexGrow: ratioOf(ph.name) }}>
-            <div className="overflow-hidden rounded-[10px]" style={{ aspectRatio: ratioOf(ph.name) }}>
+            <div className="overflow-hidden " style={{ aspectRatio: ratioOf(ph.name) }}>
               <Shot name={ph.name} alt={ph.alt} sizes="(min-width: 768px) 30vw, 60vw" className="h-full object-cover" />
             </div>
           </ClipReveal>
@@ -53,7 +53,7 @@ export function Record() {
     <ThemeZone theme="default" id="record" aria-labelledby="record-title" className="px-gutter relative scroll-mt-[var(--nav-h)] py-[16vh]">
       <div className="grid grid-cols-12 gap-x-4 gap-y-8">
         <div className="col-span-12 md:col-span-3">
-          <p className="t-label opacity-55"><span className="bracket">04</span> Record</p>
+          <p className="t-label opacity-55"><span className="bracket">04</span>Record</p>
         </div>
         <div className="col-span-12 md:col-span-9">
           <RevealText id="record-title" as="h2" className="t-h1" text="The record, / *in brief.*" />
@@ -74,12 +74,12 @@ export function Record() {
         <figure className="grid grid-cols-12 gap-x-4 pt-2 pb-10">
           <div className="col-span-12 grid grid-cols-3 gap-3 md:col-span-8 md:col-start-3">
             <ClipReveal className="col-span-2">
-              <div className="aspect-[4/3] overflow-hidden rounded-[10px]">
+              <div className="aspect-[4/3] overflow-hidden ">
                 <Shot name="recognition/team-banner" alt="Six members of team Code-Scavengers holding a banner that reads: Code-Scavengers, Digital Democracy, IIIT Nagpur" sizes="(min-width: 768px) 44vw, 66vw" className="h-full object-cover object-[42%_50%]" />
               </div>
             </ClipReveal>
             <ClipReveal className="relative col-span-1" delay={0.12}>
-              <div className="absolute inset-0 overflow-hidden rounded-[10px]">
+              <div className="absolute inset-0 overflow-hidden ">
                 <Shot name="recognition/team-venue" alt="The same team of six outside the venue" sizes="(min-width: 768px) 22vw, 33vw" className="h-full object-cover object-[50%_72%]" />
               </div>
             </ClipReveal>

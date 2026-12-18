@@ -94,7 +94,7 @@ export function AaspaasChapter() {
             <span className="text-[var(--color-aa-marigold)]">{p.index}</span>
             <span className="opacity-70">{p.domain}</span>
           </div>
-          <RevealText id="ch-aaspaas" as="h3" className="text-[clamp(2.9rem,7.4vw,8.2rem)] leading-[0.88] font-semibold tracking-[-0.055em]" text="The corner dukaan, / with an *operating system.*" emClassName="t-serif italic font-normal text-[var(--color-aa-marigold)]" />
+          <RevealText id="ch-aaspaas" as="h3" className="text-[clamp(2.9rem,7.4vw,8.2rem)] leading-[0.88] font-semibold tracking-[-0.055em]" text="The corner dukaan, / with an *operating system.*" emClassName="em text-[var(--color-aa-marigold)]" />
           <FadeIn className="mt-10 grid gap-8 sm:grid-cols-2" delay={0.2}>
             <p className="t-lede opacity-85">Neighbourhood shops lose orders to apps they can’t match, while their real advantage (being right there) stays invisible.</p>
             <p className="t-body opacity-70">

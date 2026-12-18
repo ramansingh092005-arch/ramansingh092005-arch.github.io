@@ -70,9 +70,9 @@ export function NagarvaaniChapter() {
           <div className="t-label mb-6 flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="text-[var(--color-nv-signal)]">{p.index}</span>
             <span className="opacity-70">{p.domain}</span>
-            <span className="rounded-full border border-current/25 px-2.5 py-0.5 opacity-70">Team build · Code-Scavengers, IIIT Nagpur</span>
+            <span className="border border-current/25 px-2.5 py-0.5 opacity-70">Team build · Code-Scavengers, IIIT Nagpur</span>
           </div>
-          <RevealText id="ch-nagarvaani" as="h3" className="text-[clamp(2.9rem,7.2vw,8rem)] leading-[0.9] font-medium tracking-[-0.05em]" text="A grievance, traced / from *ward to office.*" emClassName="t-serif italic text-[var(--color-nv-cyan)]" />
+          <RevealText id="ch-nagarvaani" as="h3" className="text-[clamp(2.9rem,7.2vw,8rem)] leading-[0.9] font-medium tracking-[-0.05em]" text="A grievance, traced / from *ward to office.*" emClassName="em text-[var(--color-nv-cyan)]" />
         </div>
         <FadeIn className="col-span-12 self-end md:col-span-6 lg:col-span-4" delay={0.2}>
           <p className="t-body opacity-75">
@@ -118,7 +118,7 @@ export function NagarvaaniChapter() {
               ))}
             </dl>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
-              <TLink href="/work/nagarvaani/" transition={{ label: p.name, ...THEME_COLOR.nagarvaani }} className="group inline-flex items-center gap-3 rounded-full bg-[var(--color-nv-signal)] py-3 pr-4 pl-5 text-[0.95rem] font-medium text-[#1b0d05]">
+              <TLink href="/work/nagarvaani/" transition={{ label: p.name, ...THEME_COLOR.nagarvaani }} className="group inline-flex items-center gap-3 bg-[var(--color-nv-signal)] py-3 pr-4 pl-5 text-[0.95rem] font-medium text-[#1b0d05]">
                 Read the case study <Arrow className="transition-transform duration-500 group-hover:translate-x-1" />
               </TLink>
               <a href={p.links[0].url} target="_blank" rel="noreferrer" className="link-draw inline-flex items-center gap-1.5 py-3 text-[0.95rem]">

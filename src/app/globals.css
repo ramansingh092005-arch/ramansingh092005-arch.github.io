@@ -6,21 +6,23 @@
    page through the --page-* variables (see [data-theme]).
    ───────────────────────────────────────────────────────────── */
 @theme {
-  --color-ink: #0a0a0b;
-  --color-ink-2: #121214;
-  --color-ink-3: #1a1a1d;
-  --color-paper: #ece8e0;
-  --color-paper-2: #d9d4ca;
-  --color-mute: #8d8a84;
-  --color-dim: #5b5954;
-  --color-accent: #7c6cff;
-  --color-accent-2: #a99fff;
+  /* Paper, carbon ink and ballpoint blue: the materials of the registers
+     and notebooks these products replaced. Blue is used only for marks of hand. */
+  --color-ink: #161514;
+  --color-ink-2: #22201e;
+  --color-ink-3: #2e2b28;
+  --color-paper: #f3f1ec;
+  --color-paper-2: #e6e3dc;
+  --color-mute: #6f6b64;
+  --color-dim: #9a968e;
+  --color-accent: #2440c4;
+  --color-accent-2: #5a70d8;
 
-  /* Nyayika: ivory, chancery navy, brass */
-  --color-ny-bg: #f3efe6;
-  --color-ny-ink: #1d1a4b;
-  --color-ny-gold: #b48a3c;
-  --color-ny-rule: #d9d1bf;
+  /* Nyayika: the advocate's black and white, tied with red tape */
+  --color-ny-bg: #121212;
+  --color-ny-ink: #f1eee6;
+  --color-ny-gold: #c2392e;
+  --color-ny-rule: #2c2b29;
 
   /* AasPaas: kirana green, marigold, kraft */
   --color-aa-bg: #0e3a23;
@@ -45,23 +47,23 @@
 }
 
 :root {
-  --page-bg: var(--color-ink);
-  --page-fg: var(--color-paper);
+  --page-bg: var(--color-paper);
+  --page-fg: var(--color-ink);
   --page-mute: var(--color-mute);
-  --page-line: rgb(236 232 224 / 0.12);
+  --page-line: rgb(22 21 20 / 0.14);
   --page-accent: var(--color-accent);
   --gutter: clamp(1.25rem, 3.2vw, 3rem);
-  --nav-h: 4.5rem;
-  color-scheme: dark;
+  --nav-h: 4.25rem;
+  color-scheme: light;
 }
 
 [data-theme='nyayika'] {
   --page-bg: var(--color-ny-bg);
   --page-fg: var(--color-ny-ink);
-  --page-mute: #6d6886;
-  --page-line: rgb(29 26 75 / 0.14);
+  --page-mute: #9a958b;
+  --page-line: rgb(241 238 230 / 0.14);
   --page-accent: var(--color-ny-gold);
-  color-scheme: light;
+  color-scheme: dark;
 }
 [data-theme='aaspaas'] {
   --page-bg: var(--color-aa-bg);
@@ -113,36 +115,28 @@ body {
   color: var(--page-bg);
 }
 
-/* Fine grain over everything: gives flat colour some paper. */
-body::after {
-  content: '';
-  position: fixed;
-  inset: -50%;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 
 /* ─── Type scale ───────────────────────────────────────────── */
 @utility t-display {
-  font-size: clamp(3.4rem, min(10.4vw, 15vh), 12.5rem);
-  line-height: 0.86;
-  letter-spacing: -0.052em;
-  font-weight: 500;
-  font-stretch: 92%;
-}
-@utility t-h1 {
-  font-size: clamp(2.6rem, 6.6vw, 7.25rem);
+  font-size: clamp(3.3rem, min(8.2vw, 12.5vh), 9.5rem);
   line-height: 0.9;
   letter-spacing: -0.045em;
-  font-weight: 500;
+  font-weight: 560;
+  font-stretch: 80%;
+}
+@utility t-h1 {
+  font-size: clamp(2.4rem, 5.4vw, 6rem);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  font-weight: 560;
+  font-stretch: 82%;
 }
 @utility t-h2 {
-  font-size: clamp(2rem, 4.2vw, 4.4rem);
-  line-height: 0.96;
-  letter-spacing: -0.035em;
-  font-weight: 500;
+  font-size: clamp(1.9rem, 3.6vw, 3.8rem);
+  line-height: 1;
+  letter-spacing: -0.032em;
+  font-weight: 540;
+  font-stretch: 86%;
 }
 @utility t-h3 {
   font-size: clamp(1.35rem, 2vw, 2rem);
@@ -159,12 +153,12 @@ body::after {
   font-size: clamp(1rem, 1.05vw, 1.0625rem);
   line-height: 1.6;
 }
+/* Labels are notes, not shouting: sentence case, mono, no tracking. */
 @utility t-label {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1.4;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
 }
 @utility t-serif {
   font-family: var(--font-serif);
@@ -180,13 +174,10 @@ body::after {
 }
 
 /* Bracketed technical label, e.g. [ 01 ] */
-.bracket::before {
-  content: '[ ';
-  opacity: 0.45;
-}
-.bracket::after {
-  content: ' ]';
-  opacity: 0.45;
+.bracket {
+  opacity: 0.5;
+  margin-right: 0.6em;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Underline that draws in from the left on hover/focus */
@@ -307,4 +298,43 @@ kbd {
   padding: 0.1rem 0.35rem;
   border: 1px solid var(--page-line);
   border-radius: 3px;
+}
+
+/* Emphasis inside headings: the same ink, narrower and lighter. Contrast from the
+   variable font's own axes instead of a second typeface or a highlight colour. */
+.em {
+  font-stretch: 68%;
+  font-weight: 380;
+  letter-spacing: -0.02em;
+}
+
+/* Hand marks: the ballpoint stroke used to strike through what a product replaced. */
+.strike-host {
+  position: relative;
+  display: inline;
+}
+.pen {
+  color: var(--color-accent);
+}
+
+/* Screens are shown as plates: a hairline edge and a caption, no imitation chrome. */
+.plate {
+  outline: 1px solid var(--page-line);
+  outline-offset: -1px;
+  background: color-mix(in oklab, var(--page-fg) 4%, transparent);
+}
+
+/* A ballpoint stroke drawn through each line of a phrase (box-decoration-break gives every line its own stroke). */
+.strike {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7.5C30 5 62 8.5 98 6s70-2 101-3.5' fill='none' stroke='%232440c4' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0 58%;
+  background-size: 100% 0.5em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: strike 1.2s var(--ease-in-out-quart) both;
+  animation-delay: var(--d, 0s);
+}
+@keyframes strike {
+  from { background-size: 0% 0.5em; }
 }

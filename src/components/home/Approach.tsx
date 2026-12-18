@@ -24,7 +24,7 @@ export function Approach() {
       <div className="grid grid-cols-12 gap-x-4">
         <div className="col-span-12 mb-10 md:col-span-3 md:mb-0">
           <p id="approach-title" className="t-label opacity-55 md:sticky md:top-28">
-            <span className="bracket">00</span> Approach
+            <span className="bracket">00</span>Approach
           </p>
         </div>
         <div className="col-span-12 md:col-span-9">
@@ -42,8 +42,8 @@ export function Approach() {
         {PRINCIPLES.map((p, i) => (
           <FadeIn key={p.n} delay={i * 0.12} className="col-span-12 sm:col-span-6 md:col-span-4 lg:col-span-3">
             <article className="flex h-full flex-col">
-              <span className="t-label mb-8 opacity-45">{p.n}</span>
-              <h4 className="t-serif mb-4 text-[1.7rem] leading-[1.08] italic">{p.title}</h4>
+              <span className="pen mb-6 text-[2.4rem] leading-none font-[300] tracking-[-0.04em] [font-stretch:70%]">{p.n}</span>
+              <h4 className="mb-4 text-[1.6rem] leading-[1.05] font-[560] tracking-[-0.03em] [font-stretch:80%]">{p.title}</h4>
               <p className="t-body max-w-[34ch] opacity-70">{p.body}</p>
             </article>
           </FadeIn>

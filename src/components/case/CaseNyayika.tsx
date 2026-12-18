@@ -55,14 +55,26 @@ export function CaseNyayika() {
           <span className="hidden md:block">{p.domain}</span>
           <span className="hidden items-center justify-end gap-2 md:flex"><span className="mark" data-tone="live" aria-hidden />Live</span>
         </div>
-        <div className="mt-[7vh] grid grid-cols-12 gap-x-4 gap-y-6">
-          <div className="col-span-12 lg:col-span-9">
-            <p className="t-serif mb-2 text-[clamp(1.4rem,2.4vw,2.2rem)] italic text-[var(--color-ny-gold)]">{p.devanagari}</p>
-            <RevealText id="case-title" as="h1" className="t-serif text-[clamp(4rem,15vw,15rem)] leading-[0.82] tracking-[-0.04em]" text={p.name} breaks={false} />
+        {/* The brief cover: how a matter actually travels through an Indian court, ruled and tied with red tape. */}
+        <div className="relative mt-[6vh] border hairline">
+          <span aria-hidden className="absolute -top-6 -bottom-6 right-[6%] w-2.5 bg-[var(--color-ny-gold)] md:right-[37%] md:w-3" />
+          <div className="grid grid-cols-12 gap-x-4">
+            <div className="col-span-12 px-5 pt-6 pb-10 md:col-span-9 md:px-8 md:pt-8 md:pb-14">
+              <p className="t-serif text-[1.15rem] italic opacity-70">In the matter of</p>
+              <div className="mt-[4vh] flex flex-wrap items-baseline gap-x-6 gap-y-2">
+                <RevealText id="case-title" as="h1" className="t-serif text-[clamp(3.6rem,10vw,10.5rem)] leading-[0.86] tracking-[-0.035em]" text={p.name} breaks={false} />
+                <span className="t-serif text-[clamp(1.4rem,2.4vw,2.2rem)] opacity-60" lang="hi">{p.devanagari}</span>
+              </div>
+              <FadeIn delay={0.3}>
+                <p className="t-serif mt-[4vh] max-w-[26ch] text-[clamp(1.35rem,2vw,1.9rem)] leading-[1.15]">{p.oneLiner}</p>
+              </FadeIn>
+            </div>
           </div>
-          <FadeIn className="col-span-12 self-end lg:col-span-3" delay={0.3}>
-            <p className="t-serif text-[clamp(1.5rem,2.2vw,2.1rem)] leading-[1.1] italic">{p.oneLiner}</p>
-          </FadeIn>
+          <div className="t-label grid grid-cols-2 border-t hairline md:grid-cols-4">
+            {['Advocate app', 'Client app', 'One API', 'English · हिंदी'].map((x, i) => (
+              <span key={x} className={['hairline px-5 py-3 md:px-8', i % 2 && 'border-l', i === 2 && 'md:border-l', i > 1 && 'border-t md:border-t-0'].filter(Boolean).join(' ')}>{x}</span>
+            ))}
+          </div>
         </div>
         <FadeIn className="mt-[6vh]" delay={0.4}>
           <MetaTable p={p} />

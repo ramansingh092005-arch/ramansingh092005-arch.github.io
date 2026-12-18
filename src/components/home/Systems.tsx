@@ -7,7 +7,8 @@ import { RevealText, FadeIn } from '@/components/ui/Reveal';
 import { ThemeZone } from '@/components/ui/Interactive';
 import { useMedia, usePrefersReducedMotion, cx } from '@/lib/hooks';
 
-const ACCENT: Record<string, string> = { nyayika: '#d9b46a', aaspaas: '#f4a53c', nagarvaani: '#7fd4e6' };
+// One ink for every system on the home page: the diagram is an explanation in the site's own voice.
+const ACCENT: Record<string, string> = { nyayika: 'var(--color-accent)', aaspaas: 'var(--color-accent)', nagarvaani: 'var(--color-accent)' };
 const KIND_LABEL: Record<NodeKind, string> = { client: 'Client', service: 'Service', data: 'Data', external: 'External', off: 'Built · not live' };
 
 /** Desktop uses the authored 1000×560 layout; phones rotate it into a tall 520×1000 layout so labels stay legible. */
@@ -86,28 +87,28 @@ export function ArchExplorer({ only }: { only?: string }) {
               role="tab"
               aria-selected={i === sysIdx}
               onClick={() => choose(i)}
-              className={cx('relative rounded-full border px-4 py-2 text-[0.95rem] transition-colors', i === sysIdx ? 'border-transparent text-[var(--color-ink)]' : 'hairline opacity-70 hover:opacity-100')}
+              className={cx('relative border px-4 py-2 text-[0.95rem] transition-colors', i === sysIdx ? 'border-transparent text-[var(--page-bg)]' : 'hairline opacity-70 hover:opacity-100')}
             >
-              {i === sysIdx && <motion.span layoutId="sys-pill" className="absolute inset-0 rounded-full" style={{ background: ACCENT[s.slug] }} transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
+              {i === sysIdx && <motion.span layoutId="sys-pill" className="absolute inset-0" style={{ background: 'var(--page-fg)' }} transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
               <span className="relative">{s.name}</span>
             </button>
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2" aria-label="Flow">
           {sys.flows.map((f, i) => (
-            <button key={f.id} onClick={() => chooseFlow(i)} aria-pressed={i === flowIdx} className={cx('t-label rounded-full border px-3 py-2 transition-colors', i === flowIdx ? 'border-current' : 'hairline opacity-55 hover:opacity-100')}>
+            <button key={f.id} onClick={() => chooseFlow(i)} aria-pressed={i === flowIdx} className={cx('t-label border px-3 py-2 transition-colors', i === flowIdx ? 'border-current' : 'hairline opacity-55 hover:opacity-100')}>
               {f.title}
             </button>
           ))}
         </div>
       </div>
 
-      <p className="t-serif mt-8 max-w-[40ch] text-[clamp(1.3rem,2vw,1.8rem)] leading-tight italic opacity-90">“{sys.thesis}”</p>
+      <p className="mt-8 max-w-[44ch] text-[clamp(1.25rem,1.9vw,1.7rem)] leading-[1.2] tracking-[-0.02em] [font-stretch:86%]"><span className="pen">“</span>{sys.thesis}<span className="pen">”</span></p>
 
       <div className="mt-8 grid grid-cols-12 gap-x-6 gap-y-8">
         {/* Diagram */}
-        <div className="relative col-span-12 rounded-[14px] border hairline bg-[color-mix(in_oklab,var(--page-fg)_2.5%,transparent)] lg:col-span-8">
-          <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[14px] opacity-40" style={{ backgroundImage: 'radial-gradient(color-mix(in oklab, var(--page-fg) 22%, transparent) 1px, transparent 1px)', backgroundSize: '22px 22px' }} />
+        <div className="relative col-span-12 border hairline bg-[color-mix(in_oklab,var(--page-fg)_2.5%,transparent)] lg:col-span-8">
+          <div aria-hidden className="pointer-events-none absolute inset-0 opacity-40" style={{ backgroundImage: 'radial-gradient(color-mix(in oklab, var(--page-fg) 22%, transparent) 1px, transparent 1px)', backgroundSize: '22px 22px' }} />
           <svg viewBox={`0 0 ${W} ${H}`} className="relative block h-auto w-full" role="group" aria-label={`${sys.name} architecture diagram`}>
             {edges.map((e) => {
               const a = nodes[e.a], b = nodes[e.b];
@@ -181,7 +182,7 @@ export function ArchExplorer({ only }: { only?: string }) {
             </AnimatePresence>
           </div>
           <div className="flex items-center gap-2 border-t hairline pt-4">
-            <button onClick={() => { setSelected(null); setStep((s) => Math.max(s - 1, 0)); setPlaying(false); }} disabled={step <= 0} className="grid h-11 w-11 place-items-center rounded-full border hairline transition-opacity disabled:opacity-30" aria-label="Previous step">←</button>
+            <button onClick={() => { setSelected(null); setStep((s) => Math.max(s - 1, 0)); setPlaying(false); }} disabled={step <= 0} className="grid h-11 w-11 place-items-center border hairline transition-opacity disabled:opacity-30" aria-label="Previous step">←</button>
             <button
               onClick={() => {
                 setSelected(null);
@@ -191,12 +192,12 @@ export function ArchExplorer({ only }: { only?: string }) {
                   setPlaying(true);
                 }
               }}
-              className="flex h-11 flex-1 items-center justify-center gap-2 rounded-full text-[0.95rem] font-medium text-[var(--color-ink)]"
+              className="flex h-11 flex-1 items-center justify-center gap-2 text-[0.95rem] font-medium text-[var(--page-bg)]"
               style={{ background: accent }}
             >
               {playing ? 'Pause' : step >= flow.steps.length - 1 ? 'Replay' : step >= 0 ? 'Resume' : 'Play flow'}
             </button>
-            <button onClick={() => { setSelected(null); setStep((s) => Math.min(s + 1, flow.steps.length - 1)); setPlaying(false); }} disabled={step >= flow.steps.length - 1} className="grid h-11 w-11 place-items-center rounded-full border hairline transition-opacity disabled:opacity-30" aria-label="Next step">→</button>
+            <button onClick={() => { setSelected(null); setStep((s) => Math.min(s + 1, flow.steps.length - 1)); setPlaying(false); }} disabled={step >= flow.steps.length - 1} className="grid h-11 w-11 place-items-center border hairline transition-opacity disabled:opacity-30" aria-label="Next step">→</button>
           </div>
           <ol className="mt-6 space-y-1" aria-label="Steps">
             {flow.steps.map((s, i) => (
@@ -219,7 +220,7 @@ export function Systems() {
     <ThemeZone theme="default" id="systems" aria-labelledby="systems-title" className="px-gutter relative scroll-mt-[var(--nav-h)] py-[16vh]">
       <div className="grid grid-cols-12 gap-x-4 gap-y-8">
         <div className="col-span-12 md:col-span-3">
-          <p className="t-label opacity-55"><span className="bracket">02</span> Systems</p>
+          <p className="t-label opacity-55"><span className="bracket">02</span>Systems</p>
         </div>
         <div className="col-span-12 md:col-span-9">
           <RevealText id="systems-title" as="h2" className="t-h1 max-w-[16ch]" text="How they’re *built*, / one request at a time." />

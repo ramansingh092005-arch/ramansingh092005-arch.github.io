@@ -80,18 +80,30 @@ export function Nav() {
       <header
         className={cx(
           'fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-500',
-          scrolled && !open ? 'border-b hairline bg-[color-mix(in_oklab,var(--page-bg)_72%,transparent)] backdrop-blur-xl' : 'border-b border-transparent',
+          scrolled && !open ? 'border-b hairline bg-[var(--page-bg)]' : 'border-b border-transparent',
         )}
       >
         <div className="px-gutter flex h-[var(--nav-h)] items-center justify-between gap-6">
-          <TLink href="/" className="group flex items-center gap-3" aria-label={`${site.name}, home`} transition={{ label: site.name, color: 'var(--color-ink)', ink: 'var(--color-paper)' }}>
+          <TLink href="/" className="group flex items-center gap-3" aria-label={`${site.name}, home`} transition={{ label: site.name, color: 'var(--color-paper)', ink: 'var(--color-ink)' }}>
             <span className="text-[1.35rem] font-semibold tracking-[-0.06em]">{site.monogram}</span>
-            <span className="t-label hidden opacity-70 transition-opacity group-hover:opacity-100 sm:inline">{project ? 'Index' : site.name}</span>
+            <span className="t-label hidden items-center gap-2 opacity-70 transition-opacity group-hover:opacity-100 sm:flex">
+              {project ? 'Index' : site.name}
+              {isHome && (
+                <AnimatePresence mode="wait" initial={false}>
+                  {active && (
+                    <motion.span key={active} className="flex items-center gap-2" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.35 }}>
+                      <span className="opacity-40">/</span>
+                      {SECTIONS.find((s) => s.id === active)?.label}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              )}
+            </span>
           </TLink>
 
           {isHome && (
             <nav aria-label="Sections" className="hidden lg:block">
-              <ul className="flex items-center gap-1">
+              <ul className="flex items-center">
                 {SECTIONS.map((s) => (
                   <li key={s.id}>
                     <a
@@ -101,11 +113,10 @@ export function Nav() {
                         goSection(s.id);
                       }}
                       aria-current={active === s.id ? 'true' : undefined}
-                      className="relative flex items-center gap-2 px-3 py-2 text-[0.9rem]"
+                      className="relative flex items-center px-3 py-2 text-[0.92rem]"
                     >
-                      {active === s.id && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full border hairline bg-[color-mix(in_oklab,var(--page-fg)_6%,transparent)]" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}
-                      <span className="t-label relative opacity-45">{s.n}</span>
-                      <span className={cx('relative transition-opacity', active && active !== s.id ? 'opacity-55' : 'opacity-100')}>{s.label}</span>
+                      {active === s.id && <motion.span layoutId="nav-pill" className="absolute inset-x-3 bottom-1 h-[2px] bg-[var(--color-accent)]" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}
+                      <span className={cx('relative transition-opacity', active && active !== s.id ? 'opacity-50' : 'opacity-100')}>{s.label}</span>
                     </a>
                   </li>
                 ))}
@@ -142,12 +153,12 @@ export function Nav() {
                     e.preventDefault();
                     goSection('contact');
                   }}
-                  className="group flex items-center gap-2 whitespace-nowrap rounded-full border border-current/30 px-4 py-2 text-[0.88rem] transition-colors hover:bg-[var(--page-fg)] hover:text-[var(--page-bg)]"
+                  className="group flex items-center gap-2 whitespace-nowrap border border-current/30 px-4 py-2 text-[0.88rem] transition-colors hover:bg-[var(--page-fg)] hover:text-[var(--page-bg)]"
                 >
                   Let’s talk <Arrow className="transition-transform group-hover:translate-x-0.5" />
                 </a>
               ) : (
-                <TLink href="/#contact" className="group flex items-center gap-2 whitespace-nowrap rounded-full border border-current/30 px-4 py-2 text-[0.88rem] transition-colors hover:bg-[var(--page-fg)] hover:text-[var(--page-bg)]" transition={{ label: 'Contact', color: 'var(--color-ink)', ink: 'var(--color-paper)' }}>
+                <TLink href="/#contact" className="group flex items-center gap-2 whitespace-nowrap border border-current/30 px-4 py-2 text-[0.88rem] transition-colors hover:bg-[var(--page-fg)] hover:text-[var(--page-bg)]" transition={{ label: 'Contact', color: 'var(--color-paper)', ink: 'var(--color-ink)' }}>
                   Let’s talk <Arrow />
                 </TLink>
               )}
@@ -171,7 +182,7 @@ export function Nav() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-40 flex flex-col bg-[var(--color-ink)] text-[var(--color-paper)] lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col bg-[var(--page-bg)] text-[var(--page-fg)] lg:hidden"
             initial={{ clipPath: 'inset(0% 0% 100% 0%)' }}
             animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
             exit={{ clipPath: 'inset(0% 0% 100% 0%)' }}
@@ -180,7 +191,7 @@ export function Nav() {
             <nav aria-label="Menu" className="px-gutter mt-[calc(var(--nav-h)+4vh)] flex-1">
               <ul>
                 {[{ id: 'top', label: 'Index', n: '00' }, ...SECTIONS].map((s, i) => (
-                  <motion.li key={s.id} className="overflow-hidden border-b border-white/10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 + i * 0.05 }}>
+                  <motion.li key={s.id} className="overflow-hidden border-b hairline" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 + i * 0.05 }}>
                     {isHome ? (
                       <a
                         href={`#${s.id}`}
@@ -198,7 +209,7 @@ export function Nav() {
                         <span className="t-label opacity-45">{s.n}</span>
                       </a>
                     ) : (
-                      <TLink href={s.id === 'top' ? '/' : `/#${s.id}`} onClick={() => setOpen(false)} className="flex items-baseline justify-between py-3.5" transition={{ label: s.label, color: 'var(--color-ink)', ink: 'var(--color-paper)' }}>
+                      <TLink href={s.id === 'top' ? '/' : `/#${s.id}`} onClick={() => setOpen(false)} className="flex items-baseline justify-between py-3.5" transition={{ label: s.label, color: 'var(--color-paper)', ink: 'var(--color-ink)' }}>
                         <span className="text-[clamp(2.4rem,11vw,4.5rem)] leading-none font-medium tracking-[-0.045em]">{s.label}</span>
                         <span className="t-label opacity-45">{s.n}</span>
                       </TLink>

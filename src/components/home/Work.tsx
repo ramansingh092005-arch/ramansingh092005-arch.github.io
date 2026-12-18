@@ -11,10 +11,10 @@ export function Work() {
       <ThemeZone theme="default" aria-labelledby="work-title" className="px-gutter pb-[10vh]">
         <div className="grid grid-cols-12 gap-x-4 gap-y-8 border-t hairline pt-8">
           <div className="col-span-12 md:col-span-3">
-            <p className="t-label opacity-55"><span className="bracket">01</span> Selected work</p>
+            <p className="t-label opacity-55"><span className="bracket">01</span>Selected work</p>
           </div>
           <div className="col-span-12 md:col-span-9">
-            <RevealText id="work-title" as="h2" className="t-h1 max-w-[14ch]" text="Three products. / Three *different worlds.*" />
+            <RevealText id="work-title" as="h2" className="t-h1 max-w-[14ch]" text="Three products, / each replacing *something on paper.*" />
             <FadeIn delay={0.15} className="t-lede mt-8 max-w-[46ch] opacity-75">
               <p>A law office, a corner shop and a grievance desk share almost nothing, so each gets its own design language here, the way each got its own architecture.</p>
             </FadeIn>

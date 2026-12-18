@@ -26,7 +26,7 @@ type RevealProps = {
  * Word-by-word masked reveal: each word rises out of its own clipping box when the heading enters view.
  * Screen readers get the plain sentence once (aria-label); the animated copy is hidden from them.
  */
-export function RevealText({ text, as: Tag = 'h2', className, emClassName = 't-serif italic', delay = 0, stagger = 0.045, once = true, breaks = true, id }: RevealProps) {
+export function RevealText({ text, as: Tag = 'h2', className, emClassName = 'em', delay = 0, stagger = 0.045, once = true, breaks = true, id }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once, margin: '0px 0px -12% 0px' });
   const plain = text.replace(/\*/g, '').replace(/ \/ /g, ' ');
@@ -99,7 +99,7 @@ function Word({ children, progress, range, em }: { children: string; progress: M
   const opacity = useTransform(progress, range, [0.16, 1]);
   return (
     <>
-      <motion.span aria-hidden style={{ opacity }} className={cx(em && 't-serif italic')}>
+      <motion.span aria-hidden style={{ opacity }} className={cx(em && 'em')}>
         {children}
       </motion.span>{' '}
     </>
